@@ -384,10 +384,24 @@
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
             display: grid;
-            grid-template-columns: 1fr 200px 200px auto;
-            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.85rem;
             align-items: center;
             margin-bottom: 1.75rem;
+        }
+
+        .search-bar #searchInput {
+            grid-column: 1 / -1;
+        }
+
+        .price-range-group {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .price-range-group input {
+            min-width: 0;
         }
 
         @media (max-width: 850px) {
@@ -804,6 +818,10 @@
                                 <option value="Tarih">Tarih</option>
                                 <option value="Akademik / Ders">Akademik / Ders</option>
                                 <option value="Çocuk & Gençlik">Çocuk & Gençlik</option>
+                                <option value="Dergi">Dergi</option>
+                                <option value="Bilişim">Bilişim</option>
+                                <option value="Bilim">Bilim</option>
+                                <option value="Coğrafya">Coğrafya</option>
                             </select>
                         </div>
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem;">
@@ -858,7 +876,21 @@
                     <option value="Tarih">Tarih</option>
                     <option value="Akademik / Ders">Akademik / Ders</option>
                     <option value="Çocuk & Gençlik">Çocuk & Gençlik</option>
+                    <option value="Dergi">Dergi</option>
+                    <option value="Bilişim">Bilişim</option>
+                    <option value="Bilim">Bilim</option>
+                    <option value="Coğrafya">Coğrafya</option>
                 </select>
+
+                <select id="shopFilter" class="form-control" onchange="renderUserBooks()">
+                    <option value="all">Tüm Dükkanlar</option>
+                </select>
+
+                <div class="price-range-group">
+                    <input type="number" id="minPriceFilter" class="form-control" min="0" step="1" placeholder="Min ₺" oninput="renderUserBooks()">
+                    <span style="color:var(--text-muted); font-weight:600;">-</span>
+                    <input type="number" id="maxPriceFilter" class="form-control" min="0" step="1" placeholder="Max ₺" oninput="renderUserBooks()">
+                </div>
 
                 <select id="sortFilter" class="form-control" onchange="renderUserBooks()">
                     <option value="default">Sıralama: Önerilen</option>
@@ -936,6 +968,7 @@
         let ownerViewingSearch = false;
         let profileOpen = false;
         let activeProfileTab = 'cart';
+        let lastShopListSignature = '';
 
         // Uygulama Başlatma
         function initApp() {
@@ -1226,10 +1259,43 @@
             `).join('');
         }
 
+        // Dükkan Seçimi Filtresini Güncelle
+        function populateShopFilter() {
+            const shopSelect = document.getElementById('shopFilter');
+            if (!shopSelect) return;
+
+            const shopSet = new Set();
+            users.forEach(u => {
+                if (u.role === 'owner' && u.shopName) shopSet.add(u.shopName);
+            });
+            books.forEach(b => {
+                if (b.shopName) shopSet.add(b.shopName);
+            });
+
+            const sortedShops = Array.from(shopSet).sort((a, b) => a.localeCompare(b, 'tr'));
+            const signature = sortedShops.join('|');
+            if (signature === lastShopListSignature) return;
+
+            lastShopListSignature = signature;
+            const currentVal = shopSelect.value;
+
+            shopSelect.innerHTML = `<option value="all">Tüm Dükkanlar</option>` +
+                sortedShops.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+
+            shopSelect.value = sortedShops.includes(currentVal) ? currentVal : 'all';
+        }
+
         // Kullanıcı: Kitapları Filtrele ve Listele
         function renderUserBooks() {
+            populateShopFilter();
+
             const query = document.getElementById('searchInput').value.trim().toLowerCase();
             const category = document.getElementById('categoryFilter').value;
+            const selectedShop = document.getElementById('shopFilter').value;
+            const minPriceVal = document.getElementById('minPriceFilter').value;
+            const maxPriceVal = document.getElementById('maxPriceFilter').value;
+            const minPrice = minPriceVal !== '' ? parseFloat(minPriceVal) : null;
+            const maxPrice = maxPriceVal !== '' ? parseFloat(maxPriceVal) : null;
             const sort = document.getElementById('sortFilter').value;
             const onlyInStock = document.getElementById('onlyInStock').checked;
 
@@ -1239,8 +1305,11 @@
                     b.author.toLowerCase().includes(query) ||
                     b.shopName.toLowerCase().includes(query);
                 const matchesCategory = category === 'all' || b.category === category;
+                const matchesShop = selectedShop === 'all' || b.shopName === selectedShop;
+                const matchesMinPrice = minPrice === null || isNaN(minPrice) || b.price >= minPrice;
+                const matchesMaxPrice = maxPrice === null || isNaN(maxPrice) || b.price <= maxPrice;
                 const matchesStock = !onlyInStock || b.stock > 0;
-                return matchesQuery && matchesCategory && matchesStock;
+                return matchesQuery && matchesCategory && matchesShop && matchesMinPrice && matchesMaxPrice && matchesStock;
             });
 
             if (sort === 'priceAsc') filtered.sort((a, b) => a.price - b.price);

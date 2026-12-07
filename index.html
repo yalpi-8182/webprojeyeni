@@ -1,95 +1,295 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KitapBul | Yerel Kitabevi Rehberi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --secondary: #f59e0b;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --success: #10b981;
-            --danger: #ef4444;
-            --radius: 12px;
-            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+        :root,
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --bg-main: #140A26;
+            --bg-deep: #0B0516;
+            --surface-card: rgba(30, 16, 56, 0.74);
+            --surface-opaque: #1D1036;
+            --surface-inner: rgba(18, 9, 36, 0.68);
+            --surface-input: rgba(14, 7, 28, 0.78);
+            --surface-header: rgba(20, 10, 38, 0.78);
+            --surface-hover: rgba(168, 85, 247, 0.14);
+
+            --border: rgba(186, 130, 255, 0.18);
+            --border-hover: rgba(236, 72, 153, 0.48);
+
+            --text-main: #F8F5FF;
+            --text-secondary: #C6B8E2;
+            --text-muted: #8F7EB3;
+
+            --purple-deep: #4A148C;
+            --purple: #6A1B9A;
+            --purple-bright: #A855F7;
+            --pink-deep: #880E4F;
+            --pink: #D81B60;
+            --pink-vivid: #E91E63;
+            --pink-neon: #FF2E93;
+            --cyan: #38BDF8;
+            --gold-start: #FFB300;
+            --gold-end: #F59E0B;
+            --gold-text: #1A0B2E;
+            --success: #10B981;
+            --danger: #F43F5E;
+
+            --grad-primary: linear-gradient(135deg, #6A1B9A 0%, #D81B60 55%, #FF2E93 100%);
+            --grad-neon: linear-gradient(95deg, #38BDF8 0%, #A855F7 48%, #FF2E93 100%);
+            --grad-banner: linear-gradient(135deg, #4A148C, #880E4F);
+            --grad-success: linear-gradient(135deg, #059669 0%, #10B981 55%, #06B6D4 100%);
+            --grad-gold: linear-gradient(135deg, #FFB300, #F59E0B);
+
+            --radius-card: 24px;
+            --radius-control: 15px;
+            --radius-inner: 16px;
+            --radius-pill: 999px;
+
+            --shadow-card: 0 20px 50px rgba(7, 2, 18, 0.45);
+            --shadow-btn: 0 10px 28px rgba(216, 27, 96, 0.42);
+            --shadow-btn-hover: 0 14px 34px rgba(255, 46, 147, 0.52);
+
+            --stock-in-bg: rgba(16, 185, 129, 0.16);
+            --stock-in-text: #34D399;
+            --stock-in-border: rgba(16, 185, 129, 0.35);
+            --stock-out-bg: rgba(244, 63, 94, 0.16);
+            --stock-out-text: #FDA4AF;
+            --stock-out-border: rgba(244, 63, 94, 0.35);
+
+            --alert-err-bg: rgba(244, 63, 94, 0.16);
+            --alert-err-text: #FDA4AF;
+            --alert-ok-bg: rgba(16, 185, 129, 0.16);
+            --alert-ok-text: #6EE7B7;
+
+            --orb-opacity: 0.42;
+        }
+
+        [data-theme="light"] {
+            color-scheme: light;
+            --bg-main: #F9F7FC;
+            --bg-deep: #F1ECF9;
+            --surface-card: rgba(255, 255, 255, 0.92);
+            --surface-opaque: #FFFFFF;
+            --surface-inner: #F6F2FC;
+            --surface-input: #FFFFFF;
+            --surface-header: rgba(255, 255, 255, 0.86);
+            --surface-hover: rgba(106, 27, 154, 0.07);
+
+            --border: rgba(106, 27, 154, 0.14);
+            --border-hover: rgba(236, 72, 153, 0.48);
+
+            --text-main: #1E1035;
+            --text-secondary: #534173;
+            --text-muted: #7C6A9C;
+
+            --shadow-card: 0 16px 42px rgba(74, 20, 140, 0.09);
+            --shadow-btn: 0 10px 28px rgba(216, 27, 96, 0.32);
+            --shadow-btn-hover: 0 14px 32px rgba(216, 27, 96, 0.44);
+
+            --stock-in-bg: rgba(16, 185, 129, 0.13);
+            --stock-in-text: #047857;
+            --stock-in-border: rgba(16, 185, 129, 0.28);
+            --stock-out-bg: rgba(244, 63, 94, 0.12);
+            --stock-out-text: #BE123C;
+            --stock-out-border: rgba(244, 63, 94, 0.28);
+
+            --alert-err-bg: rgba(244, 63, 94, 0.12);
+            --alert-err-text: #BE123C;
+            --alert-ok-bg: rgba(16, 185, 129, 0.13);
+            --alert-ok-text: #047857;
+
+            --orb-opacity: 0.18;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         }
 
         body {
-            background-color: var(--bg);
+            background: radial-gradient(circle at top center, var(--bg-main) 0%, var(--bg-deep) 100%);
+            background-color: var(--bg-main);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        h1, h2, h3, .logo-text, .book-title {
+            letter-spacing: -0.02em;
+        }
+
+        /* Piya Ambient Işık Küreleri */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: var(--orb-opacity);
+            transition: opacity 0.3s ease;
+        }
+
+        .orb-purple {
+            width: 460px;
+            height: 460px;
+            background: #6A1B9A;
+            top: -140px;
+            left: -120px;
+        }
+
+        .orb-fuchsia {
+            width: 440px;
+            height: 440px;
+            background: #D81B60;
+            bottom: -150px;
+            right: -120px;
+        }
+
+        .orb-cyan {
+            width: 340px;
+            height: 340px;
+            background: #38BDF8;
+            top: 32%;
+            right: -110px;
+            opacity: calc(var(--orb-opacity) * 0.65);
         }
 
         /* Üst Menü (Navbar) */
         header {
-            background: var(--card-bg);
+            background: var(--surface-header);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border-bottom: 1px solid var(--border);
-            padding: 1rem 2rem;
+            padding: 0.9rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
 
         .logo {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--primary);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            user-select: none;
         }
 
-        .logo span {
-            color: var(--secondary);
+        .piya-logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 24%;
+            background: #140A26;
+            border: 1px solid rgba(186, 130, 255, 0.28);
+            box-shadow: 0 6px 20px rgba(106, 27, 154, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 1.45rem;
+            font-weight: 800;
+            background: var(--grad-neon);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
         }
 
         .user-bar {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.7rem;
             flex-wrap: wrap;
         }
 
+        .welcome-name {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
         .role-badge {
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 0.3rem 0.75rem;
-            border-radius: 999px;
-            background: #eff6ff;
-            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-pill);
+            background: rgba(168, 85, 247, 0.18);
+            color: var(--purple-bright);
+            border: 1px solid rgba(168, 85, 247, 0.32);
+        }
+
+        [data-theme="light"] .role-badge {
+            background: rgba(106, 27, 154, 0.1);
+            color: var(--purple);
         }
 
         .role-badge.owner {
-            background: #fef3c7;
-            color: #b45309;
+            background: var(--grad-gold);
+            color: var(--gold-text);
+            border: none;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 0.9rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
+            background: var(--surface-inner);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
         }
 
         /* Ana Kapsayıcı */
         main {
             flex: 1;
-            max-width: 1200px;
+            max-width: 1220px;
             width: 100%;
             margin: 0 auto;
-            padding: 2rem 1.25rem;
+            padding: 2rem 1.25rem 3rem;
+            position: relative;
+            z-index: 1;
         }
 
         .hidden {
@@ -98,41 +298,67 @@
 
         /* Giriş / Kayıt Kartı */
         .auth-wrapper {
-            max-width: 460px;
+            max-width: 470px;
             margin: 2rem auto;
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
             border: 1px solid var(--border);
             overflow: hidden;
         }
 
+        .auth-banner {
+            background: var(--grad-banner);
+            padding: 1.5rem 1.75rem;
+            color: #F8F5FF;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-banner h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .auth-banner p {
+            font-size: 0.86rem;
+            color: rgba(248, 245, 255, 0.84);
+        }
+
         .auth-tabs {
             display: flex;
-            border-bottom: 1px solid var(--border);
-            background: #f1f5f9;
+            gap: 0.4rem;
+            padding: 0.6rem;
+            margin: 1.25rem 1.75rem 0;
+            background: var(--surface-inner);
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
         }
 
         .auth-tab {
             flex: 1;
-            padding: 1rem;
+            padding: 0.65rem 1rem;
             text-align: center;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.9rem;
             cursor: pointer;
             color: var(--text-muted);
             border: none;
+            border-radius: var(--radius-pill);
             background: transparent;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
 
         .auth-tab.active {
-            background: var(--card-bg);
-            color: var(--primary);
-            border-bottom: 2px solid var(--primary);
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(216, 27, 96, 0.35);
         }
 
         .auth-body {
-            padding: 1.75rem;
+            padding: 1.5rem 1.75rem 1.85rem;
         }
 
         .form-group {
@@ -141,42 +367,63 @@
 
         .form-group label {
             display: block;
-            font-size: 0.875rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            margin-bottom: 0.4rem;
-            color: var(--text-main);
+            margin-bottom: 0.45rem;
+            color: var(--text-secondary);
         }
 
         .form-control {
             width: 100%;
-            padding: 0.7rem 0.9rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--surface-input);
+            color: var(--text-main);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            transition: border-color 0.2s;
+            border-radius: var(--radius-control);
+            font-size: 0.93rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
             outline: none;
         }
 
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
         .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            border-color: var(--border-hover);
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+        }
+
+        .form-control:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        select.form-control option {
+            background-color: var(--surface-opaque);
+            color: var(--text-main);
         }
 
         .role-selector {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 0.75rem;
-            margin-bottom: 1.15rem;
+            margin-bottom: 1.2rem;
         }
 
         .role-option {
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            padding: 0.85rem;
+            border: 1.5px solid var(--border);
+            background: var(--surface-inner);
+            border-radius: var(--radius-inner);
+            padding: 0.9rem;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
             user-select: none;
+        }
+
+        .role-option:hover {
+            border-color: var(--border-hover);
         }
 
         .role-option input {
@@ -184,14 +431,15 @@
         }
 
         .role-option.selected {
-            border-color: var(--primary);
-            background: #eff6ff;
-            color: var(--primary);
+            border-color: var(--pink-neon);
+            background: rgba(216, 27, 96, 0.14);
+            box-shadow: 0 0 0 1px rgba(255, 46, 147, 0.25);
         }
 
         .role-option strong {
             display: block;
-            font-size: 0.95rem;
+            font-size: 0.93rem;
+            color: var(--text-main);
             margin-bottom: 0.2rem;
         }
 
@@ -205,70 +453,57 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
-            padding: 0.75rem 1.25rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
+            gap: 0.45rem;
+            padding: 0.78rem 1.25rem;
+            border-radius: var(--radius-control);
+            font-weight: 700;
+            font-size: 0.93rem;
             cursor: pointer;
             border: none;
-            transition: all 0.2s;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
 
         .btn-primary {
-            background: var(--primary);
-            color: white;
+            background: var(--grad-primary);
+            color: #FFFFFF;
             width: 100%;
+            box-shadow: var(--shadow-btn);
         }
 
         .btn-primary:hover {
-            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn-hover);
         }
 
         .btn-outline {
-            background: transparent;
+            background: var(--surface-inner);
             border: 1px solid var(--border);
             color: var(--text-main);
-            padding: 0.5rem 0.9rem;
-            font-size: 0.85rem;
+            padding: 0.52rem 0.95rem;
+            font-size: 0.84rem;
+            border-radius: var(--radius-pill);
         }
 
         .btn-outline:hover {
-            background: #f1f5f9;
+            border-color: var(--border-hover);
+            background: var(--surface-hover);
+            transform: translateY(-2px);
         }
 
         .btn-danger {
-            background: #fee2e2;
-            color: var(--danger);
-            padding: 0.4rem 0.75rem;
+            background: var(--stock-out-bg);
+            color: var(--stock-out-text);
+            border: 1px solid var(--stock-out-border);
+            padding: 0.45rem 0.8rem;
             font-size: 0.8rem;
+            border-radius: 12px;
         }
 
         .btn-danger:hover {
             background: var(--danger);
-            color: white;
-        }
-
-        .demo-box {
-            margin-top: 1.25rem;
-            padding-top: 1.1rem;
-            border-top: 1px dashed var(--border);
-            text-align: center;
-        }
-
-        .demo-box p {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 0.6rem;
-        }
-
-        .demo-buttons {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .demo-buttons button {
-            flex: 1;
+            color: #FFFFFF;
+            border-color: var(--danger);
+            transform: translateY(-1px);
         }
 
         /* İstatistik ve Özet Kartları */
@@ -276,33 +511,47 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 1.25rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
         }
 
         .stat-card {
-            background: var(--card-bg);
-            padding: 1.25rem 1.5rem;
-            border-radius: var(--radius);
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            padding: 1.35rem 1.6rem;
+            border-radius: var(--radius-card);
             border: 1px solid var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
         }
 
         .stat-card span {
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         .stat-card h3 {
-            font-size: 1.75rem;
+            font-size: 1.8rem;
+            font-weight: 800;
             margin-top: 0.35rem;
-            color: var(--text-main);
+            background: var(--grad-neon);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         /* Dükkan Sahibi Düzeni */
         .owner-layout {
             display: grid;
-            grid-template-columns: 350px 1fr;
+            grid-template-columns: 360px 1fr;
             gap: 1.75rem;
             align-items: start;
         }
@@ -314,18 +563,22 @@
         }
 
         .panel-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: var(--radius-card);
             border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            padding: 1.6rem;
         }
 
         .panel-card h2 {
             font-size: 1.15rem;
+            font-weight: 800;
             margin-bottom: 1.25rem;
-            padding-bottom: 0.75rem;
+            padding-bottom: 0.85rem;
             border-bottom: 1px solid var(--border);
+            color: var(--text-main);
         }
 
         /* Tablo Tasarımı */
@@ -340,52 +593,89 @@
         }
 
         th, td {
-            padding: 0.9rem 0.75rem;
+            padding: 0.95rem 0.8rem;
             border-bottom: 1px solid var(--border);
-            font-size: 0.92rem;
+            font-size: 0.91rem;
         }
 
         th {
             color: var(--text-muted);
-            font-weight: 600;
-            background: #f8fafc;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background: var(--surface-inner);
         }
+
+        th:first-child { border-top-left-radius: 12px; }
+        th:last-child { border-top-right-radius: 12px; }
+
+        .table-book-title {
+            display: block;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .table-book-author {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .table-shelf {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .stock-val {
+            min-width: 26px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .stock-val.in { color: var(--stock-in-text); }
+        .stock-val.out { color: var(--stock-out-text); }
 
         .stock-control {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: #f1f5f9;
-            padding: 0.2rem 0.4rem;
-            border-radius: 6px;
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            padding: 0.25rem 0.45rem;
+            border-radius: 12px;
         }
 
         .stock-btn {
-            border: none;
-            background: white;
-            width: 24px;
-            height: 24px;
-            border-radius: 4px;
-            font-weight: bold;
+            border: 1px solid var(--border);
+            background: var(--surface-input);
+            color: var(--text-main);
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+            transition: all 0.18s ease;
         }
 
         .stock-btn:hover {
-            background: var(--primary);
-            color: white;
+            background: var(--grad-primary);
+            border-color: transparent;
+            color: #FFFFFF;
         }
 
         /* Kullanıcı Arama ve Filtre Çubuğu */
         .search-bar {
-            background: var(--card-bg);
-            padding: 1.25rem;
-            border-radius: var(--radius);
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            padding: 1.35rem;
+            border-radius: var(--radius-card);
             border: 1px solid var(--border);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-card);
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 0.85rem;
+            gap: 0.9rem;
             align-items: center;
             margin-bottom: 1.75rem;
         }
@@ -404,7 +694,36 @@
             min-width: 0;
         }
 
+        .stock-checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1rem;
+            border-radius: var(--radius-pill);
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color 0.2s ease;
+        }
+
+        .stock-checkbox-label:hover {
+            border-color: var(--border-hover);
+        }
+
+        .stock-checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--pink-vivid);
+        }
+
         @media (max-width: 850px) {
+            header {
+                padding: 0.85rem 1rem;
+            }
             .search-bar {
                 grid-template-columns: 1fr;
             }
@@ -413,199 +732,236 @@
         /* Kitap Kartları Grid */
         .books-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.35rem;
         }
 
         .book-card {
-            background: var(--card-bg);
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.35rem;
-            box-shadow: var(--shadow);
+            border-radius: var(--radius-card);
+            padding: 1.45rem;
+            box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.15s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .book-card:hover {
             transform: translateY(-3px);
+            border-color: var(--border-hover);
         }
 
         .book-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             gap: 0.5rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
         }
 
         .category-tag {
             font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            background: #f1f5f9;
-            color: var(--text-muted);
+            letter-spacing: 0.03em;
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-pill);
+            background: rgba(168, 85, 247, 0.16);
+            color: var(--purple-bright);
+            border: 1px solid rgba(168, 85, 247, 0.26);
+        }
+
+        [data-theme="light"] .category-tag {
+            background: rgba(106, 27, 154, 0.09);
+            color: var(--purple);
         }
 
         .stock-badge {
-            font-size: 0.78rem;
-            font-weight: 600;
-            padding: 0.25rem 0.65rem;
-            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
         }
 
         .stock-in {
-            background: #d1fae5;
-            color: #065f46;
+            background: var(--stock-in-bg);
+            color: var(--stock-in-text);
+            border-color: var(--stock-in-border);
         }
 
         .stock-out {
-            background: #fee2e2;
-            color: #991b1b;
+            background: var(--stock-out-bg);
+            color: var(--stock-out-text);
+            border-color: var(--stock-out-border);
         }
 
         .book-title {
-            font-size: 1.15rem;
-            font-weight: 700;
+            font-size: 1.18rem;
+            font-weight: 800;
             color: var(--text-main);
             margin-bottom: 0.25rem;
         }
 
         .book-author {
-            font-size: 0.9rem;
-            color: var(--text-muted);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
             margin-bottom: 1rem;
         }
 
         .shop-info {
-            background: #f8fafc;
+            background: var(--surface-inner);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.85rem;
-            margin-bottom: 1rem;
-            font-size: 0.85rem;
+            border-radius: var(--radius-inner);
+            padding: 0.9rem 1rem;
+            margin-bottom: 1.1rem;
+            font-size: 0.84rem;
         }
 
         .shop-info strong {
             display: block;
             color: var(--text-main);
             font-size: 0.92rem;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
         .shop-info p {
             color: var(--text-muted);
-            margin-bottom: 0.15rem;
+            margin-bottom: 0.2rem;
+            line-height: 1.4;
         }
 
         .book-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 0.75rem;
+            padding-top: 0.85rem;
             border-top: 1px solid var(--border);
         }
 
+        .price-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
         .price-tag {
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             font-weight: 800;
-            color: var(--primary);
+            background: var(--grad-neon);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .empty-state {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 3rem;
-            background: var(--card-bg);
-            border-radius: var(--radius);
+            padding: 3rem 1.5rem;
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            border-radius: var(--radius-card);
             border: 1px dashed var(--border);
             color: var(--text-muted);
         }
 
+        .empty-state h3 {
+            color: var(--text-main);
+            font-size: 1.1rem;
+        }
+
         .alert {
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-control);
+            font-size: 0.87rem;
             margin-bottom: 1rem;
-            font-weight: 500;
+            font-weight: 600;
+            border: 1px solid transparent;
         }
 
         .alert-error {
-            background: #fee2e2;
-            color: #991b1b;
+            background: var(--alert-err-bg);
+            color: var(--alert-err-text);
+            border-color: var(--stock-out-border);
         }
 
         .alert-success {
-            background: #d1fae5;
-            color: #065f46;
+            background: var(--alert-ok-bg);
+            color: var(--alert-ok-text);
+            border-color: var(--stock-in-border);
         }
 
         /* --- PROFİL, BEĞENİ VE SEPET STİLLERİ --- */
         .book-actions {
             display: flex;
-            gap: 0.5rem;
-            margin-top: 0.85rem;
+            gap: 0.55rem;
+            margin-top: 0.9rem;
         }
 
         .btn-fav {
             flex: 1;
-            padding: 0.55rem 0.75rem;
-            border-radius: 8px;
+            padding: 0.62rem 0.8rem;
+            border-radius: var(--radius-control);
             border: 1px solid var(--border);
-            background: #ffffff;
+            background: var(--surface-inner);
             color: var(--text-main);
             font-size: 0.82rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
 
         .btn-fav:hover {
-            background: #fef2f2;
-            border-color: #fecaca;
-            color: var(--danger);
+            border-color: var(--border-hover);
+            background: rgba(244, 63, 94, 0.14);
+            color: var(--pink-neon);
+            transform: translateY(-2px);
         }
 
         .btn-fav.active {
-            background: #fee2e2;
-            border-color: #fca5a5;
-            color: #b91c1c;
+            background: rgba(244, 63, 94, 0.18);
+            border-color: rgba(244, 63, 94, 0.48);
+            color: var(--pink-neon);
         }
 
         .btn-cart {
             flex: 1.3;
-            padding: 0.55rem 0.75rem;
-            border-radius: 8px;
+            padding: 0.62rem 0.85rem;
+            border-radius: var(--radius-control);
             border: none;
-            background: var(--primary);
-            color: white;
+            background: var(--grad-primary);
+            color: #FFFFFF;
             font-size: 0.82rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
+            box-shadow: 0 8px 22px rgba(216, 27, 96, 0.32);
+            transition: all 0.2s ease;
         }
 
         .btn-cart:hover:not(:disabled) {
-            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn-hover);
         }
 
         .btn-cart:disabled {
-            background: #cbd5e1;
-            color: #64748b;
+            background: var(--surface-inner);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            box-shadow: none;
             cursor: not-allowed;
         }
 
         .cart-count-pill {
-            background: var(--primary);
-            color: white;
+            background: var(--grad-primary);
+            color: #FFFFFF;
             font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.1rem 0.45rem;
-            border-radius: 999px;
+            font-weight: 800;
+            padding: 0.12rem 0.48rem;
+            border-radius: var(--radius-pill);
         }
 
         .profile-header-bar {
@@ -617,30 +973,43 @@
             gap: 1rem;
         }
 
+        .profile-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            background: var(--grad-neon);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
         .profile-tabs {
             display: flex;
             gap: 0.5rem;
             margin-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.75rem;
+            padding: 0.4rem;
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            flex-wrap: wrap;
         }
 
         .profile-tab-btn {
-            padding: 0.55rem 1rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: #f8fafc;
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: transparent;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
 
         .profile-tab-btn.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(216, 27, 96, 0.34);
         }
 
         .profile-item {
@@ -648,12 +1017,17 @@
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
-            padding: 1rem;
+            padding: 1.05rem 1.15rem;
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: var(--radius-inner);
             margin-bottom: 0.85rem;
-            background: #f8fafc;
+            background: var(--surface-inner);
             flex-wrap: wrap;
+            transition: border-color 0.2s ease;
+        }
+
+        .profile-item:hover {
+            border-color: var(--border-hover);
         }
 
         .profile-item-info strong {
@@ -666,7 +1040,16 @@
             display: block;
             font-size: 0.82rem;
             color: var(--text-muted);
-            margin-top: 0.15rem;
+            margin-top: 0.2rem;
+        }
+
+        .profile-item-price {
+            color: var(--cyan) !important;
+            font-weight: 700;
+        }
+
+        [data-theme="light"] .profile-item-price {
+            color: var(--purple) !important;
         }
 
         .profile-item-controls {
@@ -678,37 +1061,95 @@
 
         .cart-summary {
             margin-top: 1.25rem;
-            padding-top: 1rem;
-            border-top: 2px solid var(--border);
+            padding-top: 1.15rem;
+            border-top: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 1rem;
         }
+
+        .btn-confirm {
+            background: var(--grad-success);
+            color: #FFFFFF;
+            width: auto;
+            box-shadow: 0 10px 26px rgba(16, 185, 129, 0.34);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(6, 182, 212, 0.42);
+        }
     </style>
 </head>
 <body>
 
+    <!-- Piya Arka Plan Atmosferi -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-fuchsia"></div>
+        <div class="ambient-orb orb-cyan"></div>
+    </div>
+
     <!-- Üst Bar -->
     <header>
         <div class="logo">
-            📚 Kitap<span>Bul</span>
+            <span class="piya-logo-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="piyaNeonGrad" x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38BDF8"/>
+                            <stop offset="50%" stop-color="#A855F7"/>
+                            <stop offset="100%" stop-color="#FF2E93"/>
+                        </linearGradient>
+                        <filter id="piyaGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <!-- Dış Neon Tüp -->
+                    <path d="M5 9.5C5 8.1 6.1 7 7.5 7H12.5C14.4 7 16 8.6 16 10.5V24.5C16 23.1 14.9 22 13.5 22H7.5C6.1 22 5 20.9 5 19.5V9.5Z"
+                          stroke="url(#piyaNeonGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#piyaGlow)"/>
+                    <path d="M27 9.5C27 8.1 25.9 7 24.5 7H19.5C17.6 7 16 8.6 16 10.5V24.5C16 23.1 17.1 22 18.5 22H24.5C25.9 22 27 20.9 27 19.5V9.5Z"
+                          stroke="url(#piyaNeonGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#piyaGlow)"/>
+                    <!-- İnce Beyaz Işık Çekirdeği -->
+                    <path d="M5 9.5C5 8.1 6.1 7 7.5 7H12.5C14.4 7 16 8.6 16 10.5V24.5C16 23.1 14.9 22 13.5 22H7.5C6.1 22 5 20.9 5 19.5V9.5Z"
+                          stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M27 9.5C27 8.1 25.9 7 24.5 7H19.5C17.6 7 16 8.6 16 10.5V24.5C16 23.1 17.1 22 18.5 22H24.5C25.9 22 27 20.9 27 19.5V9.5Z"
+                          stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="logo-text">KitapBul</span>
         </div>
-        <div id="userBar" class="user-bar hidden">
-            <span id="welcomeText" style="font-weight: 600; font-size: 0.92rem;"></span>
-            <span id="roleBadge" class="role-badge"></span>
-            <button id="toggleViewBtn" class="btn btn-outline hidden" onclick="toggleOwnerSearchView()">🔍 Tüm Dükkanlarda Ara</button>
-            <button id="profileNavBtn" class="btn btn-outline" onclick="toggleProfileView()">
-                👤 Profilim <span id="navCartBadge" class="cart-count-pill hidden">0</span>
+
+        <div class="header-right">
+            <div id="userBar" class="user-bar hidden">
+                <span id="welcomeText" class="welcome-name"></span>
+                <span id="roleBadge" class="role-badge"></span>
+                <button id="toggleViewBtn" class="btn btn-outline hidden" onclick="toggleOwnerSearchView()">🔍 Tüm Dükkanlarda Ara</button>
+                <button id="profileNavBtn" class="btn btn-outline" onclick="toggleProfileView()">
+                    👤 Profilim <span id="navCartBadge" class="cart-count-pill hidden">0</span>
+                </button>
+                <button class="btn btn-outline" onclick="logout()">Çıkış Yap</button>
+            </div>
+            <button id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" title="Tema Değiştir">
+                ☀️ Açık Mod
             </button>
-            <button class="btn btn-outline" onclick="logout()">Çıkış Yap</button>
         </div>
     </header>
 
     <main>
         <!-- 1. GİRİŞ VE KAYIT EKRANI -->
         <section id="authSection" class="auth-wrapper">
+            <div class="auth-banner">
+                <h1>Yerel Kitabevi Rehberi</h1>
+                <p>Hangi kitap hangi dükkanda, kaç adet ve ne kadara anında öğrenin.</p>
+            </div>
+
             <div class="auth-tabs">
                 <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Giriş Yap</button>
                 <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">Üye Ol</button>
@@ -732,7 +1173,7 @@
 
                 <!-- KAYIT FORMU -->
                 <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-                    <label style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:0.5rem;">Hesap Türü Seçin</label>
+                    <label style="display:block; font-size:0.85rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.5rem;">Hesap Türü Seçin</label>
                     <div class="role-selector">
                         <label id="roleUserLabel" class="role-option selected" onclick="selectRole('user')">
                             <input type="radio" name="role" value="user" checked>
@@ -888,7 +1329,7 @@
 
                 <div class="price-range-group">
                     <input type="number" id="minPriceFilter" class="form-control" min="0" step="1" placeholder="Min ₺" oninput="renderUserBooks()">
-                    <span style="color:var(--text-muted); font-weight:600;">-</span>
+                    <span style="color:var(--text-muted); font-weight:700;">-</span>
                     <input type="number" id="maxPriceFilter" class="form-control" min="0" step="1" placeholder="Max ₺" oninput="renderUserBooks()">
                 </div>
 
@@ -899,8 +1340,8 @@
                     <option value="stockDesc">Stok: En Çoktan</option>
                 </select>
 
-                <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.88rem; font-weight:600; cursor:pointer; white-space:nowrap;">
-                    <input type="checkbox" id="onlyInStock" onchange="renderUserBooks()" style="width:16px; height:16px;">
+                <label class="stock-checkbox-label">
+                    <input type="checkbox" id="onlyInStock" onchange="renderUserBooks()">
                     Sadece Stokta Olanlar
                 </label>
             </div>
@@ -911,7 +1352,7 @@
         <!-- 4. PROFİL SAYFASI -->
         <section id="profileSection" class="hidden">
             <div class="profile-header-bar">
-                <h2 style="font-size:1.45rem;">👤 Profilim</h2>
+                <h2 class="profile-title">👤 Profilim</h2>
                 <button class="btn btn-outline" onclick="toggleProfileView()">← Geri Dön</button>
             </div>
 
@@ -927,7 +1368,7 @@
                         </div>
                         <div class="form-group">
                             <label>E-posta Adresi</label>
-                            <input type="email" id="profileEmailDisplay" class="form-control" disabled style="background:#f1f5f9; color:#64748b;">
+                            <input type="email" id="profileEmailDisplay" class="form-control" disabled>
                         </div>
                         <button type="submit" class="btn btn-primary">İsmi Güncelle</button>
                     </form>
@@ -957,6 +1398,22 @@
     </main>
 
     <script>
+        // Piya Tema Yönetimi (Varsayılan: Piya Gece Neon Modu)
+        function applyTheme(theme) {
+            const safeTheme = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', safeTheme);
+            localStorage.setItem('kb_theme', safeTheme);
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) {
+                btn.textContent = safeTheme === 'dark' ? '☀️ Açık Mod' : '🌙 Gece Neon';
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
         // Varsayılan Başlangıç Verileri (İlk açılışta localStorage boşsa yüklenir)
         const DEFAULT_USERS = [];
         const DEFAULT_BOOKS = [];
@@ -972,6 +1429,8 @@
 
         // Uygulama Başlatma
         function initApp() {
+            applyTheme(localStorage.getItem('kb_theme') || 'dark');
+
             const storedUsers = localStorage.getItem('kb_users');
             const storedBooks = localStorage.getItem('kb_books');
             const storedSession = localStorage.getItem('kb_session');
@@ -1228,29 +1687,29 @@
 
             const tbody = document.getElementById('ownerBooksTable');
             if (myBooks.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:#64748b;">Henüz dükkanınıza kitap eklemediniz. Sol taraftaki formdan ekleyebilirsiniz.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">Henüz dükkanınıza kitap eklemediniz. Sol taraftaki formdan ekleyebilirsiniz.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = myBooks.map(book => `
                 <tr>
                     <td>
-                        <strong style="display:block; color:#0f172a;">${escapeHtml(book.title)}</strong>
-                        <span style="font-size:0.82rem; color:#64748b;">${escapeHtml(book.author)}</span>
+                        <strong class="table-book-title">${escapeHtml(book.title)}</strong>
+                        <span class="table-book-author">${escapeHtml(book.author)}</span>
                     </td>
                     <td>
                         <span class="category-tag">${escapeHtml(book.category)}</span>
-                        <div style="font-size:0.78rem; color:#64748b; margin-top:4px;">📍 ${escapeHtml(book.shelf)}</div>
+                        <div class="table-shelf">📍 ${escapeHtml(book.shelf)}</div>
                     </td>
                     <td>
                         <div class="stock-control">
                             <button class="stock-btn" onclick="changeStock('${book.id}', -1)">-</button>
-                            <span style="min-width:26px; text-align:center; font-weight:700; color:${book.stock > 0 ? '#065f46' : '#991b1b'};">${book.stock}</span>
+                            <span class="stock-val ${book.stock > 0 ? 'in' : 'out'}">${book.stock}</span>
                             <button class="stock-btn" onclick="changeStock('${book.id}', 1)">+</button>
                         </div>
                     </td>
                     <td>
-                        <input type="number" class="form-control" style="width:95px; padding:0.35rem 0.5rem;" value="${book.price}" min="1" step="0.5" onchange="updatePrice('${book.id}', this.value)">
+                        <input type="number" class="form-control" style="width:98px; padding:0.4rem 0.6rem;" value="${book.price}" min="1" step="0.5" onchange="updatePrice('${book.id}', this.value)">
                     </td>
                     <td>
                         <button class="btn btn-danger" onclick="deleteBook('${book.id}')">Sil</button>
@@ -1353,7 +1812,7 @@
 
                     <div>
                         <div class="book-footer">
-                            <span style="font-size:0.82rem; color:#64748b; font-weight:600;">Dükkan Satış Fiyatı</span>
+                            <span class="price-label">Dükkan Satış Fiyatı</span>
                             <span class="price-tag">${book.price.toFixed(2)} ₺</span>
                         </div>
                         <div class="book-actions">
@@ -1550,7 +2009,7 @@
                             <div class="profile-item-info">
                                 <strong>${escapeHtml(book.title)}</strong>
                                 <span>✍️ ${escapeHtml(book.author)} • 🏪 ${escapeHtml(book.shopName)}</span>
-                                <span style="color:var(--primary); font-weight:700;">Birim: ${book.price.toFixed(2)} ₺ | Ara Toplam: ${(book.price * qty).toFixed(2)} ₺</span>
+                                <span class="profile-item-price">Birim: ${book.price.toFixed(2)} ₺ | Ara Toplam: ${(book.price * qty).toFixed(2)} ₺</span>
                             </div>
                             <div class="profile-item-controls">
                                 <div class="stock-control">
@@ -1568,9 +2027,9 @@
                             <span style="font-size:0.85rem; color:var(--text-muted); display:block;">Toplam Tutar</span>
                             <span class="price-tag">${grandTotal.toFixed(2)} ₺</span>
                         </div>
-                        <div style="display:flex; gap:0.5rem;">
+                        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
                             <button class="btn btn-outline" onclick="clearCart()">Sepeti Temizle</button>
-                            <button class="btn btn-primary" style="width:auto;" onclick="checkoutCart()">Siparişi Onayla</button>
+                            <button class="btn btn-confirm" onclick="checkoutCart()">Siparişi Onayla</button>
                         </div>
                     </div>
                 `;
@@ -1591,7 +2050,7 @@
                         <div class="profile-item-info">
                             <strong>${escapeHtml(book.title)}</strong>
                             <span>✍️ ${escapeHtml(book.author)} • 🏪 ${escapeHtml(book.shopName)}</span>
-                            <span style="color:var(--primary); font-weight:700;">${book.price.toFixed(2)} ₺ • ${book.stock > 0 ? `Stokta: ${book.stock}` : 'Tükendi'}</span>
+                            <span class="profile-item-price">${book.price.toFixed(2)} ₺ • ${book.stock > 0 ? `Stokta: ${book.stock}` : 'Tükendi'}</span>
                         </div>
                         <div class="profile-item-controls">
                             <button class="btn-cart" style="flex:none;" onclick="addToCart('${book.id}')" ${book.stock <= 0 ? 'disabled' : ''}>

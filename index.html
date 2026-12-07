@@ -810,7 +810,17 @@
         .book-author {
             font-size: 0.88rem;
             color: var(--text-secondary);
-            margin-bottom: 1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .book-metrics {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.9rem;
         }
 
         .shop-info {
@@ -1335,9 +1345,14 @@
 
                 <select id="sortFilter" class="form-control" onchange="renderUserBooks()">
                     <option value="default">Sıralama: Önerilen</option>
+                    <option value="bestSellers">En Çok Satanlar</option>
+                    <option value="mostLiked">En Çok Beğenilenler</option>
+                    <option value="newest">En Yeni Eklenenler</option>
                     <option value="priceAsc">Fiyat: En Ucuzdan</option>
                     <option value="priceDesc">Fiyat: En Pahalıdan</option>
                     <option value="stockDesc">Stok: En Çoktan</option>
+                    <option value="titleAsc">İsim: A → Z</option>
+                    <option value="titleDesc">İsim: Z → A</option>
                 </select>
 
                 <label class="stock-checkbox-label">
@@ -1438,6 +1453,9 @@
             users = storedUsers ? JSON.parse(storedUsers) : DEFAULT_USERS;
             books = storedBooks ? JSON.parse(storedBooks) : DEFAULT_BOOKS;
 
+            users.forEach(ensureUserFields);
+            books.forEach(ensureBookFields);
+
             saveData();
 
             if (storedSession) {
@@ -1450,6 +1468,22 @@
         function ensureUserFields(user) {
             if (!Array.isArray(user.favorites)) user.favorites = [];
             if (!Array.isArray(user.cart)) user.cart = [];
+        }
+
+        function ensureBookFields(book) {
+            if (typeof book.soldCount !== 'number' || isNaN(book.soldCount)) {
+                book.soldCount = 0;
+            }
+            if (typeof book.createdAt !== 'number' || isNaN(book.createdAt)) {
+                const idMatch = String(book.id || '').match(/^b_(\d+)$/);
+                book.createdAt = idMatch ? parseInt(idMatch[1], 10) : 0;
+            }
+        }
+
+        function getBookLikeCount(bookId) {
+            return users.reduce((count, u) => {
+                return count + (Array.isArray(u.favorites) && u.favorites.includes(bookId) ? 1 : 0);
+            }, 0);
         }
 
         function syncCurrentUser() {
@@ -1624,9 +1658,10 @@
             const stock = parseInt(document.getElementById('bookStock').value, 10);
             const price = parseFloat(document.getElementById('bookPrice').value);
             const shelf = document.getElementById('bookShelf').value.trim() || 'Belirtilmedi';
+            const now = Date.now();
 
             const newBook = {
-                id: 'b_' + Date.now(),
+                id: 'b_' + now,
                 ownerId: currentUser.id,
                 shopName: currentUser.shopName,
                 shopAddress: currentUser.shopAddress,
@@ -1635,7 +1670,9 @@
                 category,
                 stock,
                 price,
-                shelf
+                shelf,
+                soldCount: 0,
+                createdAt: now
             };
 
             books.unshift(newBook);
@@ -1759,6 +1796,7 @@
             const onlyInStock = document.getElementById('onlyInStock').checked;
 
             let filtered = books.filter(b => {
+                ensureBookFields(b);
                 const matchesQuery =
                     b.title.toLowerCase().includes(query) ||
                     b.author.toLowerCase().includes(query) ||
@@ -1771,9 +1809,23 @@
                 return matchesQuery && matchesCategory && matchesShop && matchesMinPrice && matchesMaxPrice && matchesStock;
             });
 
-            if (sort === 'priceAsc') filtered.sort((a, b) => a.price - b.price);
-            if (sort === 'priceDesc') filtered.sort((a, b) => b.price - a.price);
-            if (sort === 'stockDesc') filtered.sort((a, b) => b.stock - a.stock);
+            if (sort === 'bestSellers') {
+                filtered.sort((a, b) => (b.soldCount - a.soldCount) || (getBookLikeCount(b.id) - getBookLikeCount(a.id)));
+            } else if (sort === 'mostLiked') {
+                filtered.sort((a, b) => (getBookLikeCount(b.id) - getBookLikeCount(a.id)) || (b.soldCount - a.soldCount));
+            } else if (sort === 'newest') {
+                filtered.sort((a, b) => b.createdAt - a.createdAt);
+            } else if (sort === 'priceAsc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sort === 'priceDesc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sort === 'stockDesc') {
+                filtered.sort((a, b) => b.stock - a.stock);
+            } else if (sort === 'titleAsc') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title, 'tr'));
+            } else if (sort === 'titleDesc') {
+                filtered.sort((a, b) => b.title.localeCompare(a.title, 'tr'));
+            }
 
             const grid = document.getElementById('booksGrid');
             if (filtered.length === 0) {
@@ -1788,6 +1840,8 @@
 
             grid.innerHTML = filtered.map(book => {
                 const isFav = currentUser && currentUser.favorites.includes(book.id);
+                const likeCount = getBookLikeCount(book.id);
+                const soldCount = book.soldCount || 0;
                 const cartEntry = currentUser && currentUser.cart.find(c => c.bookId === book.id);
                 const inCartQty = cartEntry ? cartEntry.qty : 0;
 
@@ -1802,6 +1856,10 @@
                         </div>
                         <div class="book-title">${escapeHtml(book.title)}</div>
                         <div class="book-author">✍️ ${escapeHtml(book.author)}</div>
+                        <div class="book-metrics">
+                            <span>🔥 ${soldCount} Satış</span>
+                            <span>❤️ ${likeCount} Beğeni</span>
+                        </div>
 
                         <div class="shop-info">
                             <strong>🏪 ${escapeHtml(book.shopName)}</strong>
@@ -1948,7 +2006,9 @@
             }
 
             validItems.forEach(({ item, book }) => {
+                ensureBookFields(book);
                 book.stock = Math.max(0, book.stock - item.qty);
+                book.soldCount += item.qty;
             });
 
             currentUser.cart = [];

@@ -581,6 +581,314 @@
             color: var(--text-main);
         }
 
+        /* --- DÜKKAN FOTOĞRAFLARI YÖNETİM PANELİ --- */
+        .shop-photos-panel {
+            margin-bottom: 1.75rem;
+        }
+
+        .shop-photos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .shop-photos-header h2 {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .photo-limit-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.32rem 0.8rem;
+            border-radius: var(--radius-pill);
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        [data-theme="light"] .photo-limit-badge {
+            background: rgba(106, 27, 154, 0.1);
+            color: var(--purple);
+            border-color: rgba(106, 27, 154, 0.22);
+        }
+
+        .photo-limit-badge.full {
+            background: var(--grad-gold);
+            color: var(--gold-text);
+            border: none;
+        }
+
+        .photo-dropzone {
+            border: 1.5px dashed var(--border);
+            background: var(--surface-inner);
+            border-radius: var(--radius-inner);
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 1.15rem;
+        }
+
+        .photo-dropzone:hover,
+        .photo-dropzone.dragover {
+            border-color: var(--pink-neon);
+            background: rgba(216, 27, 96, 0.1);
+        }
+
+        .photo-dropzone.disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .photo-dropzone strong {
+            display: block;
+            font-size: 0.94rem;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .photo-dropzone small {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .owner-photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .owner-photo-card {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-inner);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--surface-inner);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .owner-photo-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-hover);
+        }
+
+        .owner-photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .photo-remove-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(11, 5, 22, 0.82);
+            color: #FFFFFF;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.18s ease, transform 0.18s ease;
+        }
+
+        .photo-remove-btn:hover {
+            background: var(--danger);
+            transform: scale(1.08);
+        }
+
+        /* Kitap Kartındaki Dükkan Fotoğraf Önizleme Şeridi */
+        .shop-photos-strip {
+            margin-top: 0.65rem;
+            padding-top: 0.6rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .shop-photos-strip-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 0.45rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shop-thumbs-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+        }
+
+        .shop-thumb-btn {
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            padding: 0;
+            background: var(--surface-input);
+            cursor: zoom-in;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .shop-thumb-btn:hover {
+            transform: scale(1.06);
+            border-color: var(--pink-neon);
+        }
+
+        .shop-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Galeri (Lightbox) Modalı */
+        .gallery-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(11, 5, 22, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .gallery-dialog {
+            width: 100%;
+            max-width: 820px;
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.35rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-inner);
+        }
+
+        .gallery-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .gallery-counter {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-left: 0.5rem;
+        }
+
+        .gallery-stage {
+            position: relative;
+            background: #0B0516;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+            max-height: 66vh;
+            overflow: hidden;
+        }
+
+        .gallery-stage img {
+            max-width: 100%;
+            max-height: 66vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(186, 130, 255, 0.35);
+            background: rgba(20, 10, 38, 0.78);
+            color: #F8F5FF;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .gallery-nav-btn:hover {
+            background: var(--grad-primary);
+            border-color: transparent;
+        }
+
+        .gallery-nav-prev { left: 14px; }
+        .gallery-nav-next { right: 14px; }
+
+        .gallery-thumbs {
+            display: flex;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1rem;
+            background: var(--surface-inner);
+            border-top: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .gallery-thumb-item {
+            width: 64px;
+            height: 48px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+            opacity: 0.65;
+            transition: all 0.18s ease;
+            flex-shrink: 0;
+        }
+
+        .gallery-thumb-item.active,
+        .gallery-thumb-item:hover {
+            opacity: 1;
+            border-color: var(--pink-neon);
+        }
+
+        .gallery-thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         /* Tablo Tasarımı */
         .table-responsive {
             overflow-x: auto;
@@ -810,7 +1118,17 @@
         .book-author {
             font-size: 0.88rem;
             color: var(--text-secondary);
-            margin-bottom: 1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .book-metrics {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.9rem;
         }
 
         .shop-info {
@@ -1236,6 +1554,29 @@
                 </div>
             </div>
 
+            <!-- Dükkan Fotoğrafları Paylaşım Paneli -->
+            <div class="panel-card shop-photos-panel">
+                <div class="shop-photos-header">
+                    <h2>📸 Dükkan Fotoğrafları</h2>
+                    <span id="shopPhotoCounter" class="photo-limit-badge">0 / 5 Fotoğraf</span>
+                </div>
+
+                <div id="photoAlert" class="alert hidden"></div>
+
+                <input type="file" id="shopPhotoInput" accept="image/*" multiple class="hidden" onchange="handleShopPhotoUpload(event)">
+
+                <div id="photoDropzone" class="photo-dropzone"
+                     onclick="triggerShopPhotoInput()"
+                     ondragover="handlePhotoDragOver(event)"
+                     ondragleave="handlePhotoDragLeave(event)"
+                     ondrop="handlePhotoDrop(event)">
+                    <strong id="dropzoneTitle">📤 Dükkan fotoğrafı seçmek için tıklayın veya sürükleyip bırakın</strong>
+                    <small>Tüm görsel formatları desteklenir (JPG, PNG, WebP, GIF, AVIF, BMP, SVG vb.) • En fazla 5 fotoğraf</small>
+                </div>
+
+                <div id="ownerPhotosGrid" class="owner-photos-grid"></div>
+            </div>
+
             <div class="owner-layout">
                 <!-- Sol: Yeni Kitap Ekleme Formu -->
                 <div class="panel-card">
@@ -1335,9 +1676,14 @@
 
                 <select id="sortFilter" class="form-control" onchange="renderUserBooks()">
                     <option value="default">Sıralama: Önerilen</option>
+                    <option value="bestSellers">En Çok Satanlar</option>
+                    <option value="mostLiked">En Çok Beğenilenler</option>
+                    <option value="newest">En Yeni Eklenenler</option>
                     <option value="priceAsc">Fiyat: En Ucuzdan</option>
                     <option value="priceDesc">Fiyat: En Pahalıdan</option>
                     <option value="stockDesc">Stok: En Çoktan</option>
+                    <option value="titleAsc">İsim: A → Z</option>
+                    <option value="titleDesc">İsim: Z → A</option>
                 </select>
 
                 <label class="stock-checkbox-label">
@@ -1397,6 +1743,25 @@
         </section>
     </main>
 
+    <!-- Dükkan Fotoğrafları Galeri (Lightbox) Modalı -->
+    <div id="galleryModal" class="gallery-modal hidden" onclick="handleGalleryBackdropClick(event)">
+        <div class="gallery-dialog">
+            <div class="gallery-top">
+                <div>
+                    <span id="galleryShopTitle" class="gallery-title">Dükkan Fotoğrafları</span>
+                    <span id="galleryCounter" class="gallery-counter">1 / 1</span>
+                </div>
+                <button class="btn btn-outline" onclick="closeGalleryModal()">✕ Kapat</button>
+            </div>
+            <div class="gallery-stage">
+                <button id="galleryPrevBtn" class="gallery-nav-btn gallery-nav-prev" onclick="stepGallery(-1)" aria-label="Önceki fotoğraf">‹</button>
+                <img id="galleryMainImg" src="" alt="Dükkan fotoğrafı">
+                <button id="galleryNextBtn" class="gallery-nav-btn gallery-nav-next" onclick="stepGallery(1)" aria-label="Sonraki fotoğraf">›</button>
+            </div>
+            <div id="galleryThumbs" class="gallery-thumbs"></div>
+        </div>
+    </div>
+
     <script>
         // Piya Tema Yönetimi (Varsayılan: Piya Gece Neon Modu)
         function applyTheme(theme) {
@@ -1414,7 +1779,8 @@
             applyTheme(current === 'dark' ? 'light' : 'dark');
         }
 
-        // Varsayılan Başlangıç Verileri (İlk açılışta localStorage boşsa yüklenir)
+        // Sabitler ve Durum Değişkenleri
+        const MAX_SHOP_PHOTOS = 5;
         const DEFAULT_USERS = [];
         const DEFAULT_BOOKS = [];
 
@@ -1427,6 +1793,13 @@
         let activeProfileTab = 'cart';
         let lastShopListSignature = '';
 
+        // Galeri Modal Durumu
+        let galleryState = {
+            photos: [],
+            shopName: '',
+            index: 0
+        };
+
         // Uygulama Başlatma
         function initApp() {
             applyTheme(localStorage.getItem('kb_theme') || 'dark');
@@ -1438,10 +1811,15 @@
             users = storedUsers ? JSON.parse(storedUsers) : DEFAULT_USERS;
             books = storedBooks ? JSON.parse(storedBooks) : DEFAULT_BOOKS;
 
+            users.forEach(ensureUserFields);
+            books.forEach(ensureBookFields);
+
             saveData();
 
             if (storedSession) {
-                currentUser = JSON.parse(storedSession);
+                const parsedSession = JSON.parse(storedSession);
+                const matchedUser = users.find(u => u.id === parsedSession.id);
+                currentUser = matchedUser || parsedSession;
                 ensureUserFields(currentUser);
                 routeUser();
             }
@@ -1450,6 +1828,40 @@
         function ensureUserFields(user) {
             if (!Array.isArray(user.favorites)) user.favorites = [];
             if (!Array.isArray(user.cart)) user.cart = [];
+            if (!Array.isArray(user.shopPhotos)) user.shopPhotos = [];
+        }
+
+        function ensureBookFields(book) {
+            if (typeof book.soldCount !== 'number' || isNaN(book.soldCount)) {
+                book.soldCount = 0;
+            }
+            if (typeof book.createdAt !== 'number' || isNaN(book.createdAt)) {
+                const idMatch = String(book.id || '').match(/^b_(\d+)$/);
+                book.createdAt = idMatch ? parseInt(idMatch[1], 10) : 0;
+            }
+        }
+
+        function getBookLikeCount(bookId) {
+            return users.reduce((count, u) => {
+                return count + (Array.isArray(u.favorites) && u.favorites.includes(bookId) ? 1 : 0);
+            }, 0);
+        }
+
+        function getShopPhotosByOwner(ownerId, fallbackShopName) {
+            let owner = users.find(u => u.id === ownerId);
+            if (!owner && fallbackShopName) {
+                owner = users.find(u => u.role === 'owner' && u.shopName === fallbackShopName);
+            }
+            return owner && Array.isArray(owner.shopPhotos) ? owner.shopPhotos : [];
+        }
+
+        function saveSessionLight(user) {
+            try {
+                const { shopPhotos, ...sessionWithoutPhotos } = user;
+                localStorage.setItem('kb_session', JSON.stringify(sessionWithoutPhotos));
+            } catch (err) {
+                localStorage.setItem('kb_session', JSON.stringify({ id: user.id }));
+            }
         }
 
         function syncCurrentUser() {
@@ -1457,14 +1869,21 @@
             if (idx !== -1) {
                 users[idx] = currentUser;
             }
-            saveData();
-            localStorage.setItem('kb_session', JSON.stringify(currentUser));
+            const ok = saveData();
+            if (!ok) return false;
+            saveSessionLight(currentUser);
             updateNavCartBadge();
+            return true;
         }
 
         function saveData() {
-            localStorage.setItem('kb_users', JSON.stringify(users));
-            localStorage.setItem('kb_books', JSON.stringify(books));
+            try {
+                localStorage.setItem('kb_users', JSON.stringify(users));
+                localStorage.setItem('kb_books', JSON.stringify(books));
+                return true;
+            } catch (err) {
+                return false;
+            }
         }
 
         // Giriş / Kayıt Sekme Geçişi
@@ -1521,14 +1940,15 @@
                 shopName: selectedRegisterRole === 'owner' ? shopName : null,
                 shopAddress: selectedRegisterRole === 'owner' ? shopAddress : null,
                 favorites: [],
-                cart: []
+                cart: [],
+                shopPhotos: []
             };
 
             users.push(newUser);
             saveData();
 
             currentUser = newUser;
-            localStorage.setItem('kb_session', JSON.stringify(currentUser));
+            saveSessionLight(currentUser);
             routeUser();
         }
 
@@ -1546,12 +1966,13 @@
 
             ensureUserFields(found);
             currentUser = found;
-            localStorage.setItem('kb_session', JSON.stringify(currentUser));
+            saveSessionLight(currentUser);
             routeUser();
         }
 
         // Çıkış İşlemi
         function logout() {
+            closeGalleryModal();
             currentUser = null;
             ownerViewingSearch = false;
             profileOpen = false;
@@ -1615,6 +2036,263 @@
             }
         }
 
+        // --- DÜKKAN FOTOĞRAFLARI YÜKLEME, SİLME VE GALERİ ---
+        function triggerShopPhotoInput() {
+            ensureUserFields(currentUser);
+            if (currentUser.shopPhotos.length >= MAX_SHOP_PHOTOS) {
+                showAlert('photoAlert', `En fazla ${MAX_SHOP_PHOTOS} adet fotoğraf yükleyebilirsiniz. Yeni eklemek için mevcut bir fotoğrafı silin.`, 'error');
+                return;
+            }
+            document.getElementById('shopPhotoInput').click();
+        }
+
+        function handlePhotoDragOver(e) {
+            e.preventDefault();
+            if (currentUser && currentUser.shopPhotos.length < MAX_SHOP_PHOTOS) {
+                document.getElementById('photoDropzone').classList.add('dragover');
+            }
+        }
+
+        function handlePhotoDragLeave(e) {
+            e.preventDefault();
+            document.getElementById('photoDropzone').classList.remove('dragover');
+        }
+
+        function handlePhotoDrop(e) {
+            e.preventDefault();
+            document.getElementById('photoDropzone').classList.remove('dragover');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                processSelectedShopPhotos(Array.from(e.dataTransfer.files));
+            }
+        }
+
+        function handleShopPhotoUpload(e) {
+            const files = Array.from(e.target.files || []);
+            e.target.value = '';
+            if (files.length > 0) {
+                processSelectedShopPhotos(files);
+            }
+        }
+
+        function isSupportedImageFile(file) {
+            if (file.type && file.type.startsWith('image/')) return true;
+            return /\.(jpe?g|png|gif|webp|avif|bmp|svg|ico|tiff?|heic|heif|jfif|apng)$/i.test(file.name || '');
+        }
+
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Dosya okunamadı.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function optimizeImageFile(file) {
+            const rawDataUrl = await readFileAsDataUrl(file);
+            const mime = (file.type || '').toLowerCase();
+
+            // SVG veya animasyonlu GIF dosyalarını bozmadan koru
+            if (mime === 'image/svg+xml' || mime === 'image/gif') {
+                return rawDataUrl;
+            }
+
+            // Raster görselleri tarayıcı hafızasına uygun boyuta optimize et
+            return new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const maxDim = 960;
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            const ratio = Math.min(maxDim / width, maxDim / height);
+                            width = Math.round(width * ratio);
+                            height = Math.round(height * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const webp = canvas.toDataURL('image/webp', 0.78);
+                        if (webp.startsWith('data:image/webp')) {
+                            resolve(webp.length < rawDataUrl.length ? webp : rawDataUrl);
+                        } else {
+                            const jpeg = canvas.toDataURL('image/jpeg', 0.8);
+                            resolve(jpeg.length < rawDataUrl.length ? jpeg : rawDataUrl);
+                        }
+                    } catch (err) {
+                        resolve(rawDataUrl);
+                    }
+                };
+                img.onerror = () => resolve(rawDataUrl);
+                img.src = rawDataUrl;
+            });
+        }
+
+        async function processSelectedShopPhotos(files) {
+            ensureUserFields(currentUser);
+            const remaining = MAX_SHOP_PHOTOS - currentUser.shopPhotos.length;
+
+            if (remaining <= 0) {
+                showAlert('photoAlert', `En fazla ${MAX_SHOP_PHOTOS} adet fotoğraf yükleyebilirsiniz.`, 'error');
+                return;
+            }
+
+            const imageFiles = files.filter(isSupportedImageFile);
+            if (imageFiles.length === 0) {
+                showAlert('photoAlert', 'Lütfen geçerli bir görsel dosyası seçin.', 'error');
+                return;
+            }
+
+            const filesToProcess = imageFiles.slice(0, remaining);
+            const skippedByLimit = imageFiles.length > remaining;
+            const backupPhotos = [...currentUser.shopPhotos];
+            let addedCount = 0;
+
+            for (const file of filesToProcess) {
+                try {
+                    const dataUrl = await optimizeImageFile(file);
+                    currentUser.shopPhotos.push({
+                        id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                        name: file.name || 'Dükkan Fotoğrafı',
+                        dataUrl
+                    });
+                    addedCount++;
+                } catch (err) {
+                    // Okunamayan dosyayı atla
+                }
+            }
+
+            if (addedCount === 0) {
+                showAlert('photoAlert', 'Fotoğraf yüklenirken bir sorun oluştu.', 'error');
+                return;
+            }
+
+            const saved = syncCurrentUser();
+            if (!saved) {
+                currentUser.shopPhotos = backupPhotos;
+                syncCurrentUser();
+                showAlert('photoAlert', 'Tarayıcı depolama alanı doldu. Daha küçük boyutlu görseller seçip tekrar deneyin.', 'error');
+                renderOwnerShopPhotos();
+                return;
+            }
+
+            renderOwnerShopPhotos();
+            if (skippedByLimit) {
+                showAlert('photoAlert', `${addedCount} fotoğraf eklendi. En fazla ${MAX_SHOP_PHOTOS} fotoğraf sınırına ulaşıldı.`, 'success');
+            } else {
+                showAlert('photoAlert', `${addedCount} dükkan fotoğrafı başarıyla paylaşıldı!`, 'success');
+            }
+        }
+
+        function deleteShopPhoto(photoId) {
+            ensureUserFields(currentUser);
+            currentUser.shopPhotos = currentUser.shopPhotos.filter(p => p.id !== photoId);
+            syncCurrentUser();
+            renderOwnerShopPhotos();
+            showAlert('photoAlert', 'Fotoğraf kaldırıldı.', 'success');
+        }
+
+        function renderOwnerShopPhotos() {
+            ensureUserFields(currentUser);
+            const photos = currentUser.shopPhotos;
+            const count = photos.length;
+            const isFull = count >= MAX_SHOP_PHOTOS;
+
+            const counterEl = document.getElementById('shopPhotoCounter');
+            counterEl.textContent = `${count} / ${MAX_SHOP_PHOTOS} Fotoğraf`;
+            counterEl.classList.toggle('full', isFull);
+
+            const dropzone = document.getElementById('photoDropzone');
+            dropzone.classList.toggle('disabled', isFull);
+            document.getElementById('dropzoneTitle').textContent = isFull
+                ? '✅ 5 fotoğraf sınırına ulaşıldı (Yeni eklemek için mevcut bir fotoğrafı silin)'
+                : '📤 Dükkan fotoğrafı seçmek için tıklayın veya sürükleyip bırakın';
+
+            const grid = document.getElementById('ownerPhotosGrid');
+            if (count === 0) {
+                grid.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:0.75rem; font-size:0.85rem; color:var(--text-muted);">Henüz dükkan fotoğrafı eklemediniz. Eklediğiniz fotoğraflar kitap kartlarınızda kullanıcılara görünür.</div>`;
+                return;
+            }
+
+            grid.innerHTML = photos.map((photo, idx) => `
+                <div class="owner-photo-card">
+                    <img src="${photo.dataUrl}" alt="${escapeHtml(photo.name)}" onclick="openShopGallery('${currentUser.id}', ${idx})">
+                    <button class="photo-remove-btn" title="Fotoğrafı Sil" onclick="deleteShopPhoto('${photo.id}')">×</button>
+                </div>
+            `).join('');
+        }
+
+        function openShopGallery(ownerId, startIndex) {
+            const owner = users.find(u => u.id === ownerId);
+            const photos = owner && Array.isArray(owner.shopPhotos) ? owner.shopPhotos : [];
+            if (photos.length === 0) return;
+
+            galleryState = {
+                photos,
+                shopName: owner.shopName || 'Dükkan Fotoğrafları',
+                index: Math.max(0, Math.min(startIndex || 0, photos.length - 1))
+            };
+
+            document.getElementById('galleryModal').classList.remove('hidden');
+            renderGalleryModal();
+        }
+
+        function renderGalleryModal() {
+            const { photos, shopName, index } = galleryState;
+            if (!photos.length) return;
+
+            document.getElementById('galleryShopTitle').textContent = `🏪 ${shopName}`;
+            document.getElementById('galleryCounter').textContent = `${index + 1} / ${photos.length}`;
+
+            const mainImg = document.getElementById('galleryMainImg');
+            mainImg.src = photos[index].dataUrl;
+            mainImg.alt = `${shopName} - Fotoğraf ${index + 1}`;
+
+            const showNav = photos.length > 1;
+            document.getElementById('galleryPrevBtn').classList.toggle('hidden', !showNav);
+            document.getElementById('galleryNextBtn').classList.toggle('hidden', !showNav);
+
+            document.getElementById('galleryThumbs').innerHTML = photos.map((photo, i) => `
+                <button class="gallery-thumb-item ${i === index ? 'active' : ''}" onclick="setGalleryIndex(${i})">
+                    <img src="${photo.dataUrl}" alt="Önizleme ${i + 1}">
+                </button>
+            `).join('');
+        }
+
+        function stepGallery(delta) {
+            const total = galleryState.photos.length;
+            if (total <= 1) return;
+            galleryState.index = (galleryState.index + delta + total) % total;
+            renderGalleryModal();
+        }
+
+        function setGalleryIndex(idx) {
+            galleryState.index = idx;
+            renderGalleryModal();
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById('galleryModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function handleGalleryBackdropClick(e) {
+            if (e.target.id === 'galleryModal') {
+                closeGalleryModal();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('galleryModal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeGalleryModal();
+            if (e.key === 'ArrowLeft') stepGallery(-1);
+            if (e.key === 'ArrowRight') stepGallery(1);
+        });
+
         // Dükkan Sahibi: Kitap Ekleme
         function handleAddBook(e) {
             e.preventDefault();
@@ -1624,9 +2302,10 @@
             const stock = parseInt(document.getElementById('bookStock').value, 10);
             const price = parseFloat(document.getElementById('bookPrice').value);
             const shelf = document.getElementById('bookShelf').value.trim() || 'Belirtilmedi';
+            const now = Date.now();
 
             const newBook = {
-                id: 'b_' + Date.now(),
+                id: 'b_' + now,
                 ownerId: currentUser.id,
                 shopName: currentUser.shopName,
                 shopAddress: currentUser.shopAddress,
@@ -1635,7 +2314,9 @@
                 category,
                 stock,
                 price,
-                shelf
+                shelf,
+                soldCount: 0,
+                createdAt: now
             };
 
             books.unshift(newBook);
@@ -1684,6 +2365,8 @@
             document.getElementById('statShopName').textContent = currentUser.shopName;
             document.getElementById('statBookTypes').textContent = myBooks.length;
             document.getElementById('statTotalStock').textContent = totalStock;
+
+            renderOwnerShopPhotos();
 
             const tbody = document.getElementById('ownerBooksTable');
             if (myBooks.length === 0) {
@@ -1759,6 +2442,7 @@
             const onlyInStock = document.getElementById('onlyInStock').checked;
 
             let filtered = books.filter(b => {
+                ensureBookFields(b);
                 const matchesQuery =
                     b.title.toLowerCase().includes(query) ||
                     b.author.toLowerCase().includes(query) ||
@@ -1771,9 +2455,23 @@
                 return matchesQuery && matchesCategory && matchesShop && matchesMinPrice && matchesMaxPrice && matchesStock;
             });
 
-            if (sort === 'priceAsc') filtered.sort((a, b) => a.price - b.price);
-            if (sort === 'priceDesc') filtered.sort((a, b) => b.price - a.price);
-            if (sort === 'stockDesc') filtered.sort((a, b) => b.stock - a.stock);
+            if (sort === 'bestSellers') {
+                filtered.sort((a, b) => (b.soldCount - a.soldCount) || (getBookLikeCount(b.id) - getBookLikeCount(a.id)));
+            } else if (sort === 'mostLiked') {
+                filtered.sort((a, b) => (getBookLikeCount(b.id) - getBookLikeCount(a.id)) || (b.soldCount - a.soldCount));
+            } else if (sort === 'newest') {
+                filtered.sort((a, b) => b.createdAt - a.createdAt);
+            } else if (sort === 'priceAsc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sort === 'priceDesc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sort === 'stockDesc') {
+                filtered.sort((a, b) => b.stock - a.stock);
+            } else if (sort === 'titleAsc') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title, 'tr'));
+            } else if (sort === 'titleDesc') {
+                filtered.sort((a, b) => b.title.localeCompare(a.title, 'tr'));
+            }
 
             const grid = document.getElementById('booksGrid');
             if (filtered.length === 0) {
@@ -1788,8 +2486,27 @@
 
             grid.innerHTML = filtered.map(book => {
                 const isFav = currentUser && currentUser.favorites.includes(book.id);
+                const likeCount = getBookLikeCount(book.id);
+                const soldCount = book.soldCount || 0;
                 const cartEntry = currentUser && currentUser.cart.find(c => c.bookId === book.id);
                 const inCartQty = cartEntry ? cartEntry.qty : 0;
+                const shopPhotos = getShopPhotosByOwner(book.ownerId, book.shopName);
+
+                const shopPhotosHtml = shopPhotos.length > 0 ? `
+                    <div class="shop-photos-strip">
+                        <div class="shop-photos-strip-label">
+                            <span>📸 Dükkan Fotoğrafları (${shopPhotos.length})</span>
+                            <span style="color:var(--cyan); font-size:0.72rem;">Büyütmek için tıkla</span>
+                        </div>
+                        <div class="shop-thumbs-row">
+                            ${shopPhotos.slice(0, MAX_SHOP_PHOTOS).map((photo, idx) => `
+                                <button type="button" class="shop-thumb-btn" onclick="openShopGallery('${book.ownerId}', ${idx})" title="Dükkan fotoğrafını büyüt">
+                                    <img src="${photo.dataUrl}" alt="${escapeHtml(book.shopName)} fotoğraf ${idx + 1}">
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : '';
 
                 return `
                 <div class="book-card">
@@ -1802,11 +2519,16 @@
                         </div>
                         <div class="book-title">${escapeHtml(book.title)}</div>
                         <div class="book-author">✍️ ${escapeHtml(book.author)}</div>
+                        <div class="book-metrics">
+                            <span>🔥 ${soldCount} Satış</span>
+                            <span>❤️ ${likeCount} Beğeni</span>
+                        </div>
 
                         <div class="shop-info">
                             <strong>🏪 ${escapeHtml(book.shopName)}</strong>
                             <p>📍 ${escapeHtml(book.shopAddress)}</p>
                             <p>🗂️ Raf/Reyon: ${escapeHtml(book.shelf || 'Belirtilmedi')}</p>
+                            ${shopPhotosHtml}
                         </div>
                     </div>
 
@@ -1948,7 +2670,9 @@
             }
 
             validItems.forEach(({ item, book }) => {
+                ensureBookFields(book);
                 book.stock = Math.max(0, book.stock - item.qty);
+                book.soldCount += item.qty;
             });
 
             currentUser.cart = [];

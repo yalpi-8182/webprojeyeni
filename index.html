@@ -261,6 +261,13 @@
             box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
         }
 
+        .role-badge.admin {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            border: none;
+            box-shadow: 0 4px 14px rgba(216, 27, 96, 0.38);
+        }
+
         .theme-toggle {
             display: inline-flex;
             align-items: center;
@@ -1406,6 +1413,750 @@
             transform: translateY(-2px);
             box-shadow: 0 14px 30px rgba(6, 182, 212, 0.42);
         }
+
+        /* --- ZORUNLU ALAN & DOĞRULAMA STİLLERİ --- */
+        .required-star {
+            color: var(--pink-neon);
+            font-weight: 800;
+            margin-left: 2px;
+        }
+
+        .form-control.is-invalid {
+            border-color: var(--danger) !important;
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.22) !important;
+        }
+
+        .field-error {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--stock-out-text);
+            margin-top: 0.35rem;
+        }
+
+        .field-hint {
+            display: block;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        .required-legend {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* --- ÜST BAR ADMİN BUTONU --- */
+        .btn-admin-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(168, 85, 247, 0.42);
+            background: linear-gradient(135deg, rgba(106, 27, 154, 0.28), rgba(216, 27, 96, 0.26));
+            color: var(--text-main);
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-admin-nav:hover {
+            border-color: var(--pink-neon);
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.35);
+        }
+
+        .btn-admin-nav.active {
+            background: var(--grad-primary);
+            border-color: transparent;
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(216, 27, 96, 0.35);
+        }
+
+        /* --- ADMİN PANELİ DÜZENİ VE SOL DİKEY MENÜ --- */
+        main.admin-mode {
+            max-width: 1460px;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        .admin-shell {
+            display: grid;
+            grid-template-columns: 272px minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .admin-sidebar {
+            position: sticky;
+            top: 86px;
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .admin-sidebar-brand {
+            padding: 0.95rem 1rem;
+            border-radius: var(--radius-inner);
+            background: var(--grad-banner);
+            color: #F8F5FF;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .admin-sidebar-brand strong {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+        }
+
+        .admin-sidebar-brand span {
+            font-size: 0.77rem;
+            color: rgba(248, 245, 255, 0.82);
+        }
+
+        .admin-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .admin-nav-label {
+            font-size: 0.71rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            padding: 0.45rem 0.75rem 0.2rem;
+        }
+
+        .admin-nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            padding: 0.74rem 0.9rem;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.18s ease;
+        }
+
+        .admin-nav-btn:hover {
+            background: var(--surface-hover);
+            border-color: var(--border);
+            color: var(--text-main);
+            transform: translateX(2px);
+        }
+
+        .admin-nav-btn.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.34);
+        }
+
+        .admin-nav-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .admin-nav-count {
+            font-size: 0.73rem;
+            font-weight: 800;
+            padding: 0.15rem 0.52rem;
+            border-radius: var(--radius-pill);
+            background: var(--surface-inner);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .admin-nav-btn.active .admin-nav-count {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .admin-sidebar-footer {
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .btn-back-home {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.78rem 1rem;
+            border-radius: var(--radius-control);
+            border: 1px solid var(--border-hover);
+            background: var(--surface-inner);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back-home:hover {
+            background: var(--grad-neon);
+            color: #0B0516;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(56, 189, 248, 0.32);
+        }
+
+        /* --- ADMİN İÇERİK ALANI --- */
+        .admin-main {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .admin-topbar {
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-topbar h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            background: var(--grad-neon);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .admin-topbar p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .admin-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        /* Detaylı İstatistik Kartları */
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .admin-stat-card {
+            background: var(--surface-card);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 1.25rem 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .admin-stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-hover);
+        }
+
+        .admin-stat-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .admin-stat-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .admin-stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .admin-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: var(--grad-neon);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .admin-stat-meta {
+            font-size: 0.79rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            padding-top: 0.45rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        /* Son Eklenen Kayıtlar Kartı */
+        .admin-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.15rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .admin-card-header h2 {
+            margin: 0;
+            padding: 0;
+            border: none;
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 0.38rem 0.82rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
+            background: var(--surface-inner);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+
+        .filter-pill.active {
+            background: var(--grad-primary);
+            border-color: transparent;
+            color: #FFFFFF;
+        }
+
+        /* Tablo Araç Çubuğu ve Rozetler */
+        .admin-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1.1rem;
+        }
+
+        .admin-toolbar .form-control {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .admin-toolbar select.form-control {
+            flex: 0 1 210px;
+            min-width: 160px;
+        }
+
+        .id-badge {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.24rem 0.55rem;
+            border-radius: 8px;
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+
+        [data-theme="light"] .id-badge {
+            color: var(--purple);
+        }
+
+        .type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 0.24rem 0.65rem;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+        }
+
+        .type-reader {
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+        }
+
+        [data-theme="light"] .type-reader {
+            color: #0369A1;
+        }
+
+        .type-shop {
+            background: rgba(245, 158, 11, 0.18);
+            color: #FBBF24;
+            border: 1px solid rgba(245, 158, 11, 0.36);
+        }
+
+        [data-theme="light"] .type-shop {
+            color: #B45309;
+        }
+
+        .type-book {
+            background: rgba(168, 85, 247, 0.18);
+            color: var(--purple-bright);
+            border: 1px solid rgba(168, 85, 247, 0.34);
+        }
+
+        [data-theme="light"] .type-book {
+            color: var(--purple);
+        }
+
+        .type-order {
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--stock-in-text);
+            border: 1px solid var(--stock-in-border);
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+        }
+
+        .status-ok {
+            background: var(--stock-in-bg);
+            color: var(--stock-in-text);
+            border: 1px solid var(--stock-in-border);
+        }
+
+        .status-warn {
+            background: rgba(245, 158, 11, 0.18);
+            color: #FBBF24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        [data-theme="light"] .status-warn {
+            color: #B45309;
+        }
+
+        .status-info {
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.34);
+        }
+
+        [data-theme="light"] .status-info {
+            color: #0369A1;
+        }
+
+        .status-cancel {
+            background: var(--stock-out-bg);
+            color: var(--stock-out-text);
+            border: 1px solid var(--stock-out-border);
+        }
+
+        .action-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 0.42rem 0.72rem;
+            font-size: 0.78rem;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .btn-edit {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.34);
+        }
+
+        [data-theme="light"] .btn-edit {
+            color: #0369A1;
+        }
+
+        .btn-edit:hover {
+            background: var(--cyan);
+            color: #0B0516;
+            border-color: transparent;
+            transform: translateY(-1px);
+        }
+
+        .btn-detail {
+            background: rgba(168, 85, 247, 0.18);
+            color: var(--purple-bright);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+        }
+
+        [data-theme="light"] .btn-detail {
+            color: var(--purple);
+        }
+
+        .btn-detail:hover {
+            background: var(--purple-bright);
+            color: #FFFFFF;
+            border-color: transparent;
+            transform: translateY(-1px);
+        }
+
+        .chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.3rem;
+        }
+
+        .mini-chip {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.16rem 0.5rem;
+            border-radius: 8px;
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            max-width: 190px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Veri Ekleme 2 Sütunlu Düzen */
+        .admin-create-grid {
+            display: grid;
+            grid-template-columns: 420px minmax(0, 1fr);
+            gap: 1.4rem;
+            align-items: start;
+        }
+
+        .admin-subtabs {
+            display: flex;
+            gap: 0.45rem;
+            padding: 0.38rem;
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            margin-bottom: 1.2rem;
+        }
+
+        .admin-subtab-btn {
+            flex: 1;
+            padding: 0.55rem 0.9rem;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .admin-subtab-btn.active {
+            background: var(--grad-primary);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(216, 27, 96, 0.32);
+        }
+
+        .inline-add-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 0.7rem;
+            align-items: end;
+            padding: 1rem;
+            border-radius: var(--radius-inner);
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            margin-bottom: 1.15rem;
+        }
+
+        .inline-add-bar.four-col {
+            grid-template-columns: 1fr 1fr 110px auto;
+        }
+
+        /* --- ADMİN MODALLARI --- */
+        .admin-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1050;
+            background: rgba(11, 5, 22, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .admin-modal-dialog {
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            background: var(--surface-opaque);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .admin-modal-dialog.wide {
+            max-width: 920px;
+        }
+
+        .admin-modal-dialog > form {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .admin-modal-header {
+            padding: 1.1rem 1.4rem;
+            background: var(--surface-inner);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .admin-modal-header h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .admin-modal-body {
+            padding: 1.35rem 1.4rem;
+            overflow-y: auto;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .admin-modal-footer {
+            padding: 1rem 1.4rem;
+            background: var(--surface-inner);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .order-items-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .order-item-line {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .order-edit-row {
+            display: grid;
+            grid-template-columns: 1fr 110px 95px auto;
+            gap: 0.6rem;
+            align-items: center;
+            padding: 0.65rem 0.8rem;
+            background: var(--surface-inner);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 0.55rem;
+        }
+
+        @media (max-width: 1120px) {
+            .admin-shell {
+                grid-template-columns: 236px minmax(0, 1fr);
+                gap: 1.15rem;
+            }
+            .admin-create-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .admin-shell {
+                grid-template-columns: 1fr;
+            }
+            .admin-sidebar {
+                position: static;
+            }
+            .inline-add-bar,
+            .inline-add-bar.four-col {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1461,13 +2212,16 @@
                 </button>
                 <button class="btn btn-outline" onclick="logout()">Çıkış Yap</button>
             </div>
+            <button id="adminNavBtn" class="btn-admin-nav hidden" onclick="toggleAdminPanel()" title="İçerik Yönetim Paneli">
+                🛡️ Admin Paneli
+            </button>
             <button id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" title="Tema Değiştir">
                 ☀️ Açık Mod
             </button>
         </div>
     </header>
 
-    <main>
+    <main id="mainContainer">
         <!-- 1. GİRİŞ VE KAYIT EKRANI -->
         <section id="authSection" class="auth-wrapper">
             <div class="auth-banner">
@@ -1484,21 +2238,25 @@
                 <div id="authAlert" class="alert hidden"></div>
 
                 <!-- GİRİŞ FORMU -->
-                <form id="loginForm" onsubmit="handleLogin(event)">
+                <form id="loginForm" novalidate onsubmit="handleLogin(event)">
+                    <p class="required-legend"><span class="required-star">*</span> işaretli alanların doldurulması zorunludur.</p>
                     <div class="form-group">
-                        <label>E-posta Adresi</label>
-                        <input type="email" id="loginEmail" class="form-control" placeholder="ornek@mail.com" required>
+                        <label for="loginEmail">E-posta Adresi <span class="required-star">*</span></label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="ornek@mail.com" required oninput="clearFieldError('loginEmail')">
+                        <span id="loginEmailError" class="field-error hidden"></span>
                     </div>
                     <div class="form-group">
-                        <label>Şifre</label>
-                        <input type="password" id="loginPassword" class="form-control" placeholder="••••••" required>
+                        <label for="loginPassword">Şifre <span class="required-star">*</span></label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="••••••" required oninput="clearFieldError('loginPassword')">
+                        <span id="loginPasswordError" class="field-error hidden"></span>
                     </div>
                     <button type="submit" class="btn btn-primary">Giriş Yap</button>
                 </form>
 
                 <!-- KAYIT FORMU -->
-                <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-                    <label style="display:block; font-size:0.85rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.5rem;">Hesap Türü Seçin</label>
+                <form id="registerForm" class="hidden" novalidate onsubmit="handleRegister(event)">
+                    <p class="required-legend"><span class="required-star">*</span> işaretli alanların doldurulması zorunludur.</p>
+                    <label style="display:block; font-size:0.85rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.5rem;">Hesap Türü Seçin <span class="required-star">*</span></label>
                     <div class="role-selector">
                         <label id="roleUserLabel" class="role-option selected" onclick="selectRole('user')">
                             <input type="radio" name="role" value="user" checked>
@@ -1513,29 +2271,34 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Ad Soyad</label>
-                        <input type="text" id="regName" class="form-control" placeholder="Adınız Soyadınız" required>
+                        <label for="regName">Ad Soyad <span class="required-star">*</span></label>
+                        <input type="text" id="regName" class="form-control" placeholder="Adınız Soyadınız" required oninput="clearFieldError('regName')">
+                        <span id="regNameError" class="field-error hidden"></span>
                     </div>
 
                     <div class="form-group">
-                        <label>E-posta Adresi</label>
-                        <input type="email" id="regEmail" class="form-control" placeholder="ornek@mail.com" required>
+                        <label for="regEmail">E-posta Adresi <span class="required-star">*</span></label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="ornek@mail.com" required oninput="clearFieldError('regEmail')">
+                        <span id="regEmailError" class="field-error hidden"></span>
                     </div>
 
                     <div class="form-group">
-                        <label>Şifre</label>
-                        <input type="password" id="regPassword" class="form-control" placeholder="En az 4 karakter" required minlength="4">
+                        <label for="regPassword">Şifre <span class="required-star">*</span></label>
+                        <input type="password" id="regPassword" class="form-control" placeholder="En az 4 karakter" required minlength="4" oninput="clearFieldError('regPassword')">
+                        <span id="regPasswordError" class="field-error hidden"></span>
                     </div>
 
                     <!-- Dükkan Sahibi Ek Alanları -->
                     <div id="shopExtraFields" class="hidden">
                         <div class="form-group">
-                            <label>Dükkan / Kitabevi Adı</label>
-                            <input type="text" id="regShopName" class="form-control" placeholder="Örn: Çınar Kitabevi">
+                            <label for="regShopName">Dükkan / Kitabevi Adı <span class="required-star">*</span></label>
+                            <input type="text" id="regShopName" class="form-control" placeholder="Örn: Çınar Kitabevi" oninput="clearFieldError('regShopName')">
+                            <span id="regShopNameError" class="field-error hidden"></span>
                         </div>
                         <div class="form-group">
-                            <label>Dükkan Adresi ve İletişim</label>
-                            <input type="text" id="regShopAddress" class="form-control" placeholder="Örn: Atatürk Cad. No:12 Merkez (0386 212 ..)">
+                            <label for="regShopAddress">Dükkan Adresi ve İletişim <span class="required-star">*</span></label>
+                            <input type="text" id="regShopAddress" class="form-control" placeholder="Örn: Atatürk Cad. No:12 Merkez (0386 212 ..)" oninput="clearFieldError('regShopAddress')">
+                            <span id="regShopAddressError" class="field-error hidden"></span>
                         </div>
                     </div>
 
@@ -1742,7 +2505,7 @@
                     </form>
                 </div>
 
-                <!-- Sağ: Sepet ve Beğenilen Kitaplar -->
+                <!-- Sağ: Sepet, Beğenilen Kitaplar ve Sipariş Geçmişi -->
                 <div class="panel-card">
                     <div class="profile-tabs">
                         <button id="tabCartBtn" class="profile-tab-btn active" onclick="switchProfileTab('cart')">
@@ -1750,6 +2513,9 @@
                         </button>
                         <button id="tabFavBtn" class="profile-tab-btn" onclick="switchProfileTab('favorites')">
                             ❤️ Beğendiğim Kitaplar (<span id="favTabCount">0</span>)
+                        </button>
+                        <button id="tabOrdersBtn" class="profile-tab-btn" onclick="switchProfileTab('orders')">
+                            📦 Siparişlerim (<span id="ordersTabCount">0</span>)
                         </button>
                     </div>
 
@@ -1760,6 +2526,570 @@
 
                     <!-- Beğenilen Kitaplar Sekmesi -->
                     <div id="profileFavoritesPanel" class="hidden"></div>
+
+                    <!-- Sipariş Geçmişi Sekmesi -->
+                    <div id="profileOrdersPanel" class="hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ADMİN PANELİ -->
+        <section id="adminSection" class="hidden">
+            <div class="admin-shell">
+                <!-- Sol Dikey Navigasyon Menüsü -->
+                <aside class="admin-sidebar" aria-label="Admin Navigasyon Menüsü">
+                    <div class="admin-sidebar-brand">
+                        <strong>🛡️ KitapBul Admin</strong>
+                        <span>İçerik, Okur, Dükkan & Sipariş Yönetimi</span>
+                    </div>
+
+                    <nav class="admin-nav-list">
+                        <span class="admin-nav-label">Genel</span>
+                        <button type="button" class="admin-nav-btn active" data-admin-tab="dashboard" onclick="switchAdminTab('dashboard')">
+                            <span class="admin-nav-left">📊 Dashboard</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-tab="create" onclick="switchAdminTab('create')">
+                            <span class="admin-nav-left">➕ Yeni Kayıt Ekle</span>
+                        </button>
+
+                        <span class="admin-nav-label">Veri Yönetimi</span>
+                        <button type="button" class="admin-nav-btn" data-admin-tab="readers" onclick="switchAdminTab('readers')">
+                            <span class="admin-nav-left">👥 Okurlar</span>
+                            <span id="navCountReaders" class="admin-nav-count">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-tab="shops" onclick="switchAdminTab('shops')">
+                            <span class="admin-nav-left">🏪 Dükkanlar</span>
+                            <span id="navCountShops" class="admin-nav-count">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-tab="books" onclick="switchAdminTab('books')">
+                            <span class="admin-nav-left">📚 Kitaplar & Stok</span>
+                            <span id="navCountBooks" class="admin-nav-count">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-tab="activity" onclick="switchAdminTab('activity')">
+                            <span class="admin-nav-left">❤️ Beğeni & Sepet</span>
+                            <span id="navCountActivity" class="admin-nav-count">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-tab="orders" onclick="switchAdminTab('orders')">
+                            <span class="admin-nav-left">📦 Sipariş Geçmişi</span>
+                            <span id="navCountOrders" class="admin-nav-count">0</span>
+                        </button>
+                    </nav>
+
+                    <div class="admin-sidebar-footer">
+                        <button type="button" class="btn-back-home" onclick="closeAdminPanel()">
+                            🏠 Ana Sayfaya Dön
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Sağ Admin İçerik Alanı -->
+                <div class="admin-main">
+                    <div id="adminGlobalAlert" class="alert hidden"></div>
+
+                    <!-- 5.1 DASHBOARD -->
+                    <div id="adminView_dashboard">
+                        <div class="admin-topbar">
+                            <div>
+                                <h1>📊 Yönetim Paneli (Dashboard)</h1>
+                                <p>Sitenin okur, dükkan, kitap, beğeni, sepet ve sipariş verilerinin anlık özeti.</p>
+                            </div>
+                            <div class="admin-topbar-actions">
+                                <button type="button" class="btn btn-primary" style="width:auto;" onclick="switchAdminTab('create')">➕ Yeni Kayıt Ekle</button>
+                                <button type="button" class="btn btn-outline" onclick="closeAdminPanel()">🏠 Ana Sayfaya Dön</button>
+                            </div>
+                        </div>
+
+                        <!-- Detaylı İstatistik Kartları -->
+                        <div class="admin-stats-grid" style="margin-top:1.35rem;">
+                            <div class="admin-stat-card">
+                                <div class="admin-stat-head">
+                                    <span class="admin-stat-label">Toplam Okur</span>
+                                    <span class="admin-stat-icon">👥</span>
+                                </div>
+                                <div id="admStatReaders" class="admin-stat-value">0</div>
+                                <div id="admStatReadersMeta" class="admin-stat-meta">Aktif okur istatistiği</div>
+                            </div>
+
+                            <div class="admin-stat-card">
+                                <div class="admin-stat-head">
+                                    <span class="admin-stat-label">Toplam Dükkan</span>
+                                    <span class="admin-stat-icon">🏪</span>
+                                </div>
+                                <div id="admStatShops" class="admin-stat-value">0</div>
+                                <div id="admStatShopsMeta" class="admin-stat-meta">Kayıtlı kitabevi detayı</div>
+                            </div>
+
+                            <div class="admin-stat-card">
+                                <div class="admin-stat-head">
+                                    <span class="admin-stat-label">Alınan Siparişler</span>
+                                    <span class="admin-stat-icon">📦</span>
+                                </div>
+                                <div id="admStatOrders" class="admin-stat-value">0</div>
+                                <div id="admStatOrdersMeta" class="admin-stat-meta">Toplam ciro ve satış</div>
+                            </div>
+
+                            <div class="admin-stat-card">
+                                <div class="admin-stat-head">
+                                    <span class="admin-stat-label">Sitedeki Kitaplar</span>
+                                    <span class="admin-stat-icon">📚</span>
+                                </div>
+                                <div id="admStatBooks" class="admin-stat-value">0</div>
+                                <div id="admStatBooksMeta" class="admin-stat-meta">Stok durumu özeti</div>
+                            </div>
+
+                            <div class="admin-stat-card">
+                                <div class="admin-stat-head">
+                                    <span class="admin-stat-label">Beğeni & Sepet</span>
+                                    <span class="admin-stat-icon">❤️</span>
+                                </div>
+                                <div id="admStatEngagement" class="admin-stat-value">0</div>
+                                <div id="admStatEngagementMeta" class="admin-stat-meta">Beğeni ve sepet detayları</div>
+                            </div>
+
+                            <div class="admin-stat-card">
+                                <div class="admin-stat-head">
+                                    <span class="admin-stat-label">Toplam Hesap</span>
+                                    <span class="admin-stat-icon">🪪</span>
+                                </div>
+                                <div id="admStatAccounts" class="admin-stat-value">0</div>
+                                <div id="admStatAccountsMeta" class="admin-stat-meta">Okur + Dükkan toplamı</div>
+                            </div>
+                        </div>
+
+                        <!-- Son Eklenen Kayıtlar Kartı -->
+                        <div class="panel-card" style="margin-top:1.35rem;">
+                            <div class="admin-card-header">
+                                <h2>🕒 Son Eklenen Kayıtlar</h2>
+                                <div class="filter-pills">
+                                    <button type="button" class="filter-pill active" data-recent-filter="all" onclick="setRecentFilter('all')">Tümü</button>
+                                    <button type="button" class="filter-pill" data-recent-filter="account" onclick="setRecentFilter('account')">Hesaplar</button>
+                                    <button type="button" class="filter-pill" data-recent-filter="book" onclick="setRecentFilter('book')">Kitaplar</button>
+                                    <button type="button" class="filter-pill" data-recent-filter="order" onclick="setRecentFilter('order')">Siparişler</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Benzersiz ID</th>
+                                            <th>Kayıt Türü</th>
+                                            <th>Başlık / İsim</th>
+                                            <th>Detay</th>
+                                            <th>Tarih</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminRecentTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.2 VERİ EKLEME (YENİ KAYIT FORMU + ANLIK LİSTE) -->
+                    <div id="adminView_create" class="hidden">
+                        <div class="admin-topbar">
+                            <div>
+                                <h1>➕ Yeni Kayıt Ekle</h1>
+                                <p>Yeni okur hesabı, dükkan hesabı veya kitap ekleyin. Zorunlu alanlar doldurulmadan form onaylanmaz.</p>
+                            </div>
+                            <div class="admin-topbar-actions">
+                                <button type="button" class="btn btn-outline" onclick="switchAdminTab('dashboard')">← Dashboard</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-create-grid" style="margin-top:1.35rem;">
+                            <!-- Sol: Kayıt Ekleme Formları -->
+                            <div class="panel-card">
+                                <div class="admin-subtabs">
+                                    <button type="button" id="subtabCreateAccount" class="admin-subtab-btn active" onclick="switchAdminCreateMode('account')">👤 Hesap Ekle</button>
+                                    <button type="button" id="subtabCreateBook" class="admin-subtab-btn" onclick="switchAdminCreateMode('book')">📚 Kitap Ekle</button>
+                                </div>
+
+                                <div id="adminCreateAlert" class="alert hidden"></div>
+
+                                <!-- Hesap Ekleme Formu (Okur / Dükkan) -->
+                                <form id="adminCreateAccountForm" novalidate onsubmit="handleAdminCreateAccount(event)">
+                                    <p class="required-legend"><span class="required-star">*</span> işaretli tüm zorunlu alanlar doldurulmalıdır.</p>
+
+                                    <label style="display:block; font-size:0.85rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.5rem;">Hesap Türü <span class="required-star">*</span></label>
+                                    <div class="role-selector">
+                                        <label id="admRoleUserLabel" class="role-option selected" onclick="selectAdminCreateRole('user')">
+                                            <input type="radio" name="admRole" value="user" checked>
+                                            <strong>👤 Okur</strong>
+                                            <small>Kullanıcı hesabı</small>
+                                        </label>
+                                        <label id="admRoleOwnerLabel" class="role-option" onclick="selectAdminCreateRole('owner')">
+                                            <input type="radio" name="admRole" value="owner">
+                                            <strong>🏪 Dükkan Sahibi</strong>
+                                            <small>Kitabevi hesabı</small>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="admAccName">Ad Soyad <span class="required-star">*</span></label>
+                                        <input type="text" id="admAccName" class="form-control" placeholder="Örn: Ayşe Demir" required oninput="clearFieldError('admAccName')">
+                                        <span id="admAccNameError" class="field-error hidden"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="admAccEmail">E-posta Adresi <span class="required-star">*</span></label>
+                                        <input type="email" id="admAccEmail" class="form-control" placeholder="ornek@mail.com" required oninput="clearFieldError('admAccEmail')">
+                                        <span id="admAccEmailError" class="field-error hidden"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="admAccPassword">Şifre <span class="required-star">*</span></label>
+                                        <input type="password" id="admAccPassword" class="form-control" placeholder="En az 4 karakter" required minlength="4" oninput="clearFieldError('admAccPassword')">
+                                        <span id="admAccPasswordError" class="field-error hidden"></span>
+                                    </div>
+
+                                    <div id="admShopExtraFields" class="hidden">
+                                        <div class="form-group">
+                                            <label for="admAccShopName">Dükkan / Kitabevi Adı <span class="required-star">*</span></label>
+                                            <input type="text" id="admAccShopName" class="form-control" placeholder="Örn: Çınar Kitabevi" oninput="clearFieldError('admAccShopName')">
+                                            <span id="admAccShopNameError" class="field-error hidden"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="admAccShopAddress">Dükkan Adresi ve İletişim <span class="required-star">*</span></label>
+                                            <input type="text" id="admAccShopAddress" class="form-control" placeholder="Örn: Atatürk Cad. No:12 Merkez (0386 212 ..)" oninput="clearFieldError('admAccShopAddress')">
+                                            <span id="admAccShopAddressError" class="field-error hidden"></span>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">✅ Hesabı Kaydet ve Listele</button>
+                                </form>
+
+                                <!-- Kitap Ekleme Formu -->
+                                <form id="adminCreateBookForm" class="hidden" novalidate onsubmit="handleAdminCreateBook(event)">
+                                    <p class="required-legend"><span class="required-star">*</span> işaretli alanlar zorunludur.</p>
+
+                                    <div class="form-group">
+                                        <label for="admBookOwner">Dükkan Seçin <span class="required-star">*</span></label>
+                                        <select id="admBookOwner" class="form-control" required onchange="clearFieldError('admBookOwner')"></select>
+                                        <span id="admBookOwnerError" class="field-error hidden"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="admBookTitle">Kitap Adı <span class="required-star">*</span></label>
+                                        <input type="text" id="admBookTitle" class="form-control" placeholder="Örn: Kürk Mantolu Madonna" required oninput="clearFieldError('admBookTitle')">
+                                        <span id="admBookTitleError" class="field-error hidden"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="admBookAuthor">Yazar <span class="required-star">*</span></label>
+                                        <input type="text" id="admBookAuthor" class="form-control" placeholder="Örn: Sabahattin Ali" required oninput="clearFieldError('admBookAuthor')">
+                                        <span id="admBookAuthorError" class="field-error hidden"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="admBookCategory">Kategori <span class="required-star">*</span></label>
+                                        <select id="admBookCategory" class="form-control" required>
+                                            <option value="Roman">Roman</option>
+                                            <option value="Bilim Kurgu">Bilim Kurgu</option>
+                                            <option value="Kişisel Gelişim">Kişisel Gelişim</option>
+                                            <option value="Tarih">Tarih</option>
+                                            <option value="Akademik / Ders">Akademik / Ders</option>
+                                            <option value="Çocuk & Gençlik">Çocuk & Gençlik</option>
+                                            <option value="Dergi">Dergi</option>
+                                            <option value="Bilişim">Bilişim</option>
+                                            <option value="Bilim">Bilim</option>
+                                            <option value="Coğrafya">Coğrafya</option>
+                                        </select>
+                                    </div>
+
+                                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                                        <div class="form-group">
+                                            <label for="admBookStock">Stok Adedi <span class="required-star">*</span></label>
+                                            <input type="number" id="admBookStock" class="form-control" min="0" value="5" required oninput="clearFieldError('admBookStock')">
+                                            <span id="admBookStockError" class="field-error hidden"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="admBookPrice">Satış Fiyatı (₺) <span class="required-star">*</span></label>
+                                            <input type="number" id="admBookPrice" class="form-control" min="0.5" step="0.5" placeholder="180" required oninput="clearFieldError('admBookPrice')">
+                                            <span id="admBookPriceError" class="field-error hidden"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="admBookShelf">Raf / Reyon Notu (İsteğe Bağlı)</label>
+                                        <input type="text" id="admBookShelf" class="form-control" placeholder="Örn: B-4 Rafı">
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">📚 Kitabı Kaydet ve Listele</button>
+                                </form>
+                            </div>
+
+                            <!-- Sağ: Otomatik Listelenen Hesap Kayıtları Tablosu -->
+                            <div class="panel-card">
+                                <div class="admin-card-header">
+                                    <h2>📋 Kayıtlı Hesaplar (Otomatik Güncellenir)</h2>
+                                    <span id="createLiveAccountsCount" class="id-badge">0 Kayıt</span>
+                                </div>
+                                <div class="table-responsive">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Benzersiz ID</th>
+                                                <th>Tür</th>
+                                                <th>Ad / Dükkan</th>
+                                                <th>E-posta</th>
+                                                <th>İşlem</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adminCreateAccountsTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.3 OKURLAR TABLOSU -->
+                    <div id="adminView_readers" class="hidden">
+                        <div class="admin-topbar">
+                            <div>
+                                <h1>👥 Okur Yönetimi</h1>
+                                <p>Okurların beğendikleri kitapları, sepetlerini ve sipariş geçmişlerini görüntüleyin, düzenleyin veya silin.</p>
+                            </div>
+                            <div class="admin-topbar-actions">
+                                <button type="button" class="btn btn-primary" style="width:auto;" onclick="openCreateWithRole('user')">➕ Yeni Okur Ekle</button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card" style="margin-top:1.35rem;">
+                            <div class="admin-toolbar">
+                                <input type="text" id="adminReaderSearch" class="form-control" placeholder="🔍 ID, ad soyad veya e-posta ile okur ara..." oninput="renderAdminReaders()">
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Benzersiz ID</th>
+                                            <th>Okur Bilgisi</th>
+                                            <th>Beğenilen Kitaplar</th>
+                                            <th>Sepetteki Kitaplar</th>
+                                            <th>Sipariş Geçmişi</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminReadersTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.4 DÜKKANLAR TABLOSU -->
+                    <div id="adminView_shops" class="hidden">
+                        <div class="admin-topbar">
+                            <div>
+                                <h1>🏪 Dükkan Yönetimi</h1>
+                                <p>Dükkan isimlerini, adreslerini, iletişim bilgilerini ve dükkan kitaplarını görüntüleyin, değiştirin veya silin.</p>
+                            </div>
+                            <div class="admin-topbar-actions">
+                                <button type="button" class="btn btn-primary" style="width:auto;" onclick="openCreateWithRole('owner')">➕ Yeni Dükkan Ekle</button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card" style="margin-top:1.35rem;">
+                            <div class="admin-toolbar">
+                                <input type="text" id="adminShopSearch" class="form-control" placeholder="🔍 ID, dükkan adı, sahip veya adres ara..." oninput="renderAdminShops()">
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Benzersiz ID</th>
+                                            <th>Dükkan & Sahip</th>
+                                            <th>Adres & İletişim</th>
+                                            <th>Kitap / Toplam Stok</th>
+                                            <th>Fotoğraf</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminShopsTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.5 KİTAPLAR & STOK TABLOSU -->
+                    <div id="adminView_books" class="hidden">
+                        <div class="admin-topbar">
+                            <div>
+                                <h1>📚 Kitap, Fiyat & Stok Yönetimi</h1>
+                                <p>Tüm dükkanlardaki kitapları, fiyatlarını ve stok adetlerini anlık olarak güncelleyin veya silin.</p>
+                            </div>
+                            <div class="admin-topbar-actions">
+                                <button type="button" class="btn btn-primary" style="width:auto;" onclick="openCreateBookTab()">➕ Yeni Kitap Ekle</button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card" style="margin-top:1.35rem;">
+                            <div class="admin-toolbar">
+                                <input type="text" id="adminBookSearch" class="form-control" placeholder="🔍 ID, kitap adı, yazar veya dükkan ara..." oninput="renderAdminBooks()">
+                                <select id="adminBookShopFilter" class="form-control" onchange="renderAdminBooks()">
+                                    <option value="all">Tüm Dükkanlar</option>
+                                </select>
+                                <select id="adminBookCatFilter" class="form-control" onchange="renderAdminBooks()">
+                                    <option value="all">Tüm Kategoriler</option>
+                                    <option value="Roman">Roman</option>
+                                    <option value="Bilim Kurgu">Bilim Kurgu</option>
+                                    <option value="Kişisel Gelişim">Kişisel Gelişim</option>
+                                    <option value="Tarih">Tarih</option>
+                                    <option value="Akademik / Ders">Akademik / Ders</option>
+                                    <option value="Çocuk & Gençlik">Çocuk & Gençlik</option>
+                                    <option value="Dergi">Dergi</option>
+                                    <option value="Bilişim">Bilişim</option>
+                                    <option value="Bilim">Bilim</option>
+                                    <option value="Coğrafya">Coğrafya</option>
+                                </select>
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Benzersiz ID</th>
+                                            <th>Kitap & Yazar</th>
+                                            <th>Dükkan</th>
+                                            <th>Kategori / Raf</th>
+                                            <th>Fiyat (₺)</th>
+                                            <th>Stok</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminBooksTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.6 BEĞENİLER & SEPETLER -->
+                    <div id="adminView_activity" class="hidden">
+                        <div class="admin-topbar">
+                            <div>
+                                <h1>❤️ Beğenilen Kitaplar & 🛒 Sepet Yönetimi</h1>
+                                <p>Okurların beğendikleri kitapları ve sepetlerindeki ürünleri görüntüleyin, ekleyin, değiştirin veya silin.</p>
+                            </div>
+                            <div class="admin-topbar-actions">
+                                <select id="adminActivityUserFilter" class="form-control" style="width:auto; min-width:210px;" onchange="renderAdminActivity()">
+                                    <option value="all">Tüm Kullanıcılar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Beğeniler Kartı -->
+                        <div class="panel-card" style="margin-top:1.35rem;">
+                            <div class="admin-card-header">
+                                <h2>❤️ Beğenilen Kitaplar Tablosu</h2>
+                                <span id="admLikesCountBadge" class="id-badge">0 Kayıt</span>
+                            </div>
+
+                            <div class="inline-add-bar">
+                                <div class="form-group" style="margin:0;">
+                                    <label for="quickLikeUser">Kullanıcı</label>
+                                    <select id="quickLikeUser" class="form-control"></select>
+                                </div>
+                                <div class="form-group" style="margin:0;">
+                                    <label for="quickLikeBook">Kitap</label>
+                                    <select id="quickLikeBook" class="form-control"></select>
+                                </div>
+                                <button type="button" class="btn btn-primary" style="width:auto;" onclick="handleAdminAddLike()">➕ Beğeni Ekle</button>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Kayıt ID</th>
+                                            <th>Kullanıcı</th>
+                                            <th>Beğenilen Kitap</th>
+                                            <th>Dükkan & Fiyat</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminLikesTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Sepetler Kartı -->
+                        <div class="panel-card" style="margin-top:1.35rem;">
+                            <div class="admin-card-header">
+                                <h2>🛒 Sepetteki Kitaplar Tablosu</h2>
+                                <span id="admCartsCountBadge" class="id-badge">0 Kayıt</span>
+                            </div>
+
+                            <div class="inline-add-bar four-col">
+                                <div class="form-group" style="margin:0;">
+                                    <label for="quickCartUser">Kullanıcı</label>
+                                    <select id="quickCartUser" class="form-control"></select>
+                                </div>
+                                <div class="form-group" style="margin:0;">
+                                    <label for="quickCartBook">Kitap</label>
+                                    <select id="quickCartBook" class="form-control"></select>
+                                </div>
+                                <div class="form-group" style="margin:0;">
+                                    <label for="quickCartQty">Adet</label>
+                                    <input type="number" id="quickCartQty" class="form-control" min="1" value="1">
+                                </div>
+                                <button type="button" class="btn btn-primary" style="width:auto;" onclick="handleAdminAddCart()">➕ Sepete Ekle</button>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Kayıt ID</th>
+                                            <th>Kullanıcı</th>
+                                            <th>Kitap & Dükkan</th>
+                                            <th>Adet</th>
+                                            <th>Ara Toplam</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminCartsTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.7 SİPARİŞ GEÇMİŞİ TABLOSU -->
+                    <div id="adminView_orders" class="hidden">
+                        <div class="admin-topbar">
+                            <div>
+                                <h1>📦 Sipariş Geçmişi Yönetimi</h1>
+                                <p>Tüm siparişleri görüntüleyin, durumlarını ve içeriklerini değiştirin veya silin.</p>
+                            </div>
+                        </div>
+
+                        <div class="panel-card" style="margin-top:1.35rem;">
+                            <div class="admin-toolbar">
+                                <input type="text" id="adminOrderSearch" class="form-control" placeholder="🔍 Sipariş ID, okur adı, e-posta veya kitap adı ara..." oninput="renderAdminOrders()">
+                                <select id="adminOrderStatusFilter" class="form-control" onchange="renderAdminOrders()">
+                                    <option value="all">Tüm Durumlar</option>
+                                    <option value="Onaylandı">Onaylandı</option>
+                                    <option value="Hazırlanıyor">Hazırlanıyor</option>
+                                    <option value="Kargoda">Kargoda</option>
+                                    <option value="Teslim Edildi">Teslim Edildi</option>
+                                    <option value="İptal Edildi">İptal Edildi</option>
+                                </select>
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Sipariş ID</th>
+                                            <th>Okur</th>
+                                            <th>Sipariş İçeriği</th>
+                                            <th>Toplam</th>
+                                            <th>Durum</th>
+                                            <th>Tarih</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminOrdersTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1784,6 +3114,240 @@
         </div>
     </div>
 
+    <!-- ADMİN MODALI 1: HESAP / DÜKKAN DÜZENLEME -->
+    <div id="adminEditAccountModal" class="admin-modal hidden" onclick="if(event.target===this) closeAdminModal('adminEditAccountModal')">
+        <div class="admin-modal-dialog">
+            <div class="admin-modal-header">
+                <h3 id="editAccModalTitle">✏️ Hesap Düzenle</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal('adminEditAccountModal')">✕</button>
+            </div>
+            <form id="adminEditAccountForm" novalidate onsubmit="handleAdminSaveAccount(event)">
+                <div class="admin-modal-body">
+                    <input type="hidden" id="editAccId">
+                    <div id="editAccAlert" class="alert hidden"></div>
+                    <div class="form-group">
+                        <label>Benzersiz ID</label>
+                        <input type="text" id="editAccIdDisplay" class="form-control" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAccName">Ad Soyad <span class="required-star">*</span></label>
+                        <input type="text" id="editAccName" class="form-control" required oninput="clearFieldError('editAccName')">
+                        <span id="editAccNameError" class="field-error hidden"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAccEmail">E-posta Adresi <span class="required-star">*</span></label>
+                        <input type="email" id="editAccEmail" class="form-control" required oninput="clearFieldError('editAccEmail')">
+                        <span id="editAccEmailError" class="field-error hidden"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAccPassword">Şifre <span class="required-star">*</span></label>
+                        <input type="text" id="editAccPassword" class="form-control" required minlength="4" oninput="clearFieldError('editAccPassword')">
+                        <span id="editAccPasswordError" class="field-error hidden"></span>
+                    </div>
+                    <div id="editAccShopFields" class="hidden">
+                        <div class="form-group">
+                            <label for="editAccShopName">Dükkan / Kitabevi Adı <span class="required-star">*</span></label>
+                            <input type="text" id="editAccShopName" class="form-control" oninput="clearFieldError('editAccShopName')">
+                            <span id="editAccShopNameError" class="field-error hidden"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAccShopAddress">Dükkan Adresi ve İletişim <span class="required-star">*</span></label>
+                            <input type="text" id="editAccShopAddress" class="form-control" oninput="clearFieldError('editAccShopAddress')">
+                            <span id="editAccShopAddressError" class="field-error hidden"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeAdminModal('adminEditAccountModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary" style="width:auto;">💾 Değişiklikleri Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMİN MODALI 2: KİTAP DÜZENLEME -->
+    <div id="adminEditBookModal" class="admin-modal hidden" onclick="if(event.target===this) closeAdminModal('adminEditBookModal')">
+        <div class="admin-modal-dialog">
+            <div class="admin-modal-header">
+                <h3>✏️ Kitap & Stok Düzenle</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal('adminEditBookModal')">✕</button>
+            </div>
+            <form id="adminEditBookForm" novalidate onsubmit="handleAdminSaveBook(event)">
+                <div class="admin-modal-body">
+                    <input type="hidden" id="editBookId">
+                    <div class="form-group">
+                        <label>Benzersiz Kitap ID</label>
+                        <input type="text" id="editBookIdDisplay" class="form-control" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBookOwner">Dükkan <span class="required-star">*</span></label>
+                        <select id="editBookOwner" class="form-control" required onchange="clearFieldError('editBookOwner')"></select>
+                        <span id="editBookOwnerError" class="field-error hidden"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBookTitle">Kitap Adı <span class="required-star">*</span></label>
+                        <input type="text" id="editBookTitle" class="form-control" required oninput="clearFieldError('editBookTitle')">
+                        <span id="editBookTitleError" class="field-error hidden"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBookAuthor">Yazar <span class="required-star">*</span></label>
+                        <input type="text" id="editBookAuthor" class="form-control" required oninput="clearFieldError('editBookAuthor')">
+                        <span id="editBookAuthorError" class="field-error hidden"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBookCategory">Kategori <span class="required-star">*</span></label>
+                        <select id="editBookCategory" class="form-control">
+                            <option value="Roman">Roman</option>
+                            <option value="Bilim Kurgu">Bilim Kurgu</option>
+                            <option value="Kişisel Gelişim">Kişisel Gelişim</option>
+                            <option value="Tarih">Tarih</option>
+                            <option value="Akademik / Ders">Akademik / Ders</option>
+                            <option value="Çocuk & Gençlik">Çocuk & Gençlik</option>
+                            <option value="Dergi">Dergi</option>
+                            <option value="Bilişim">Bilişim</option>
+                            <option value="Bilim">Bilim</option>
+                            <option value="Coğrafya">Coğrafya</option>
+                        </select>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                        <div class="form-group">
+                            <label for="editBookStock">Stok Adedi <span class="required-star">*</span></label>
+                            <input type="number" id="editBookStock" class="form-control" min="0" required oninput="clearFieldError('editBookStock')">
+                            <span id="editBookStockError" class="field-error hidden"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="editBookPrice">Fiyat (₺) <span class="required-star">*</span></label>
+                            <input type="number" id="editBookPrice" class="form-control" min="0.5" step="0.5" required oninput="clearFieldError('editBookPrice')">
+                            <span id="editBookPriceError" class="field-error hidden"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBookShelf">Raf / Reyon Notu</label>
+                        <input type="text" id="editBookShelf" class="form-control">
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeAdminModal('adminEditBookModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary" style="width:auto;">💾 Kitabı Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMİN MODALI 3: OKUR AKTİVİTE DETAY (BEĞENİ, SEPET, SİPARİŞ) -->
+    <div id="adminReaderActivityModal" class="admin-modal hidden" onclick="if(event.target===this) closeAdminModal('adminReaderActivityModal')">
+        <div class="admin-modal-dialog wide">
+            <div class="admin-modal-header">
+                <h3 id="readerModalTitle">👤 Okur Detayları</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal('adminReaderActivityModal')">✕ Kapat</button>
+            </div>
+            <div class="admin-modal-body">
+                <div id="readerModalSummary" style="margin-bottom:1rem; font-size:0.86rem; color:var(--text-secondary);"></div>
+                <div class="admin-subtabs">
+                    <button type="button" id="rmTabLikes" class="admin-subtab-btn active" onclick="switchReaderModalTab('likes')">❤️ Beğendikleri</button>
+                    <button type="button" id="rmTabCart" class="admin-subtab-btn" onclick="switchReaderModalTab('cart')">🛒 Sepeti</button>
+                    <button type="button" id="rmTabOrders" class="admin-subtab-btn" onclick="switchReaderModalTab('orders')">📦 Sipariş Geçmişi</button>
+                </div>
+                <div id="readerModalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMİN MODALI 4: BEĞENİ / SEPET KAYDI DEĞİŞTİRME -->
+    <div id="adminEditActivityModal" class="admin-modal hidden" onclick="if(event.target===this) closeAdminModal('adminEditActivityModal')">
+        <div class="admin-modal-dialog">
+            <div class="admin-modal-header">
+                <h3 id="editActModalTitle">✏️ Kayıt Düzenle</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal('adminEditActivityModal')">✕</button>
+            </div>
+            <form id="adminEditActivityForm" onsubmit="handleAdminSaveActivity(event)">
+                <div class="admin-modal-body">
+                    <input type="hidden" id="editActType">
+                    <input type="hidden" id="editActUserId">
+                    <input type="hidden" id="editActOldBookId">
+                    <div class="form-group">
+                        <label>Kullanıcı</label>
+                        <input type="text" id="editActUserDisplay" class="form-control" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="editActBookSelect">Kitap Seçimi <span class="required-star">*</span></label>
+                        <select id="editActBookSelect" class="form-control" required></select>
+                    </div>
+                    <div id="editActQtyGroup" class="form-group hidden">
+                        <label for="editActQty">Sepet Adedi <span class="required-star">*</span></label>
+                        <input type="number" id="editActQty" class="form-control" min="1" value="1">
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeAdminModal('adminEditActivityModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary" style="width:auto;">💾 Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMİN MODALI 5: SİPARİŞ DÜZENLEME -->
+    <div id="adminEditOrderModal" class="admin-modal hidden" onclick="if(event.target===this) closeAdminModal('adminEditOrderModal')">
+        <div class="admin-modal-dialog">
+            <div class="admin-modal-header">
+                <h3 id="editOrderModalTitle">📦 Sipariş Düzenle</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal('adminEditOrderModal')">✕</button>
+            </div>
+            <form id="adminEditOrderForm" onsubmit="handleAdminSaveOrder(event)">
+                <div class="admin-modal-body">
+                    <input type="hidden" id="editOrderId">
+                    <div class="form-group">
+                        <label>Sipariş ID & Okur</label>
+                        <input type="text" id="editOrderMetaDisplay" class="form-control" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="editOrderStatus">Sipariş Durumu</label>
+                        <select id="editOrderStatus" class="form-control">
+                            <option value="Onaylandı">Onaylandı</option>
+                            <option value="Hazırlanıyor">Hazırlanıyor</option>
+                            <option value="Kargoda">Kargoda</option>
+                            <option value="Teslim Edildi">Teslim Edildi</option>
+                            <option value="İptal Edildi">İptal Edildi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editOrderNote">Yönetici Notu (İsteğe Bağlı)</label>
+                        <input type="text" id="editOrderNote" class="form-control" placeholder="Örn: Müşteri talebiyle güncellendi">
+                    </div>
+                    <div class="form-group">
+                        <label>Sipariş Kalemleri (Adet / Fiyat Düzenle veya Kalem Sil)</label>
+                        <div id="editOrderItemsContainer"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.75rem; border-top:1px solid var(--border);">
+                        <span style="font-weight:700; color:var(--text-secondary);">Güncel Toplam:</span>
+                        <span id="editOrderTotalPreview" class="price-tag" style="font-size:1.25rem;">0.00 ₺</span>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeAdminModal('adminEditOrderModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary" style="width:auto;">💾 Siparişi Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMİN MODALI 6: SİLME ONAY DİYALOĞU -->
+    <div id="adminConfirmModal" class="admin-modal hidden" onclick="if(event.target===this) closeAdminModal('adminConfirmModal')">
+        <div class="admin-modal-dialog" style="max-width:440px;">
+            <div class="admin-modal-header">
+                <h3 id="confirmModalTitle">⚠️ Silme Onayı</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal('adminConfirmModal')">✕</button>
+            </div>
+            <div class="admin-modal-body">
+                <p id="confirmModalMessage" style="color:var(--text-secondary); line-height:1.55; font-size:0.92rem;"></p>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeAdminModal('adminConfirmModal')">Vazgeç</button>
+                <button type="button" id="confirmModalYesBtn" class="btn btn-danger" style="padding:0.68rem 1.2rem; font-size:0.88rem;">🗑️ Evet, Sil</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Piya Tema Yönetimi (Varsayılan: Piya Gece Neon Modu)
         function applyTheme(theme) {
@@ -1805,15 +3369,51 @@
         const MAX_SHOP_PHOTOS = 5;
         const DEFAULT_USERS = [];
         const DEFAULT_BOOKS = [];
+        const DEFAULT_ORDERS = [];
+        const ORDER_STATUSES = ['Onaylandı', 'Hazırlanıyor', 'Kargoda', 'Teslim Edildi', 'İptal Edildi'];
+        const ADMIN_ACCOUNT = {
+            id: 'ADM-0001',
+            name: 'Site Yöneticisi',
+            email: 'admin@admin.com',
+            password: 'admin1234',
+            role: 'admin',
+            shopName: null,
+            shopAddress: null,
+            favorites: [],
+            favoriteMeta: {},
+            cart: [],
+            shopPhotos: []
+        };
+
+        function isAdminUser(user) {
+            const target = user || currentUser;
+            return Boolean(
+                target &&
+                target.role === 'admin' &&
+                String(target.email || '').toLowerCase() === ADMIN_ACCOUNT.email
+            );
+        }
 
         let users = [];
         let books = [];
+        let orders = [];
         let currentUser = null;
         let selectedRegisterRole = 'user';
         let ownerViewingSearch = false;
         let profileOpen = false;
         let activeProfileTab = 'cart';
         let lastShopListSignature = '';
+
+        // Admin Paneli Durum Değişkenleri
+        let adminOpen = false;
+        let activeAdminTab = 'dashboard';
+        let adminCreateRole = 'user';
+        let adminCreateMode = 'account';
+        let adminRecentFilter = 'all';
+        let activeReaderModalUserId = null;
+        let activeReaderModalTab = 'likes';
+        let pendingConfirmAction = null;
+        let editingOrderItems = [];
 
         // Galeri Modal Durumu
         let galleryState = {
@@ -1822,45 +3422,229 @@
             index: 0
         };
 
+        // Benzersiz ID Üretici (Çakışmasız)
+        function collectAllExistingIds() {
+            const set = new Set();
+            users.forEach(u => {
+                if (u.id) set.add(String(u.id));
+                if (u.favoriteMeta && typeof u.favoriteMeta === 'object') {
+                    Object.values(u.favoriteMeta).forEach(m => { if (m && m.id) set.add(String(m.id)); });
+                }
+                if (Array.isArray(u.cart)) {
+                    u.cart.forEach(c => { if (c && c.id) set.add(String(c.id)); });
+                }
+            });
+            books.forEach(b => { if (b.id) set.add(String(b.id)); });
+            orders.forEach(o => { if (o.id) set.add(String(o.id)); });
+            return set;
+        }
+
+        function generateUniqueId(prefix) {
+            const existing = collectAllExistingIds();
+            let candidate = '';
+            let counter = 1001;
+            const prefixRegex = new RegExp('^' + prefix + '-(\\d+)$');
+            existing.forEach(id => {
+                const m = id.match(prefixRegex);
+                if (m) {
+                    const num = parseInt(m[1], 10);
+                    if (num >= counter) counter = num + 1;
+                }
+            });
+            candidate = `${prefix}-${counter}`;
+            while (existing.has(candidate)) {
+                counter++;
+                candidate = `${prefix}-${counter}`;
+            }
+            return candidate;
+        }
+
         // Uygulama Başlatma
         function initApp() {
             applyTheme(localStorage.getItem('kb_theme') || 'dark');
 
             const storedUsers = localStorage.getItem('kb_users');
             const storedBooks = localStorage.getItem('kb_books');
+            const storedOrders = localStorage.getItem('kb_orders');
             const storedSession = localStorage.getItem('kb_session');
 
-            users = storedUsers ? JSON.parse(storedUsers) : DEFAULT_USERS;
-            books = storedBooks ? JSON.parse(storedBooks) : DEFAULT_BOOKS;
+            users = storedUsers ? JSON.parse(storedUsers) : [...DEFAULT_USERS];
+            books = storedBooks ? JSON.parse(storedBooks) : [...DEFAULT_BOOKS];
+            orders = storedOrders ? JSON.parse(storedOrders) : [...DEFAULT_ORDERS];
 
             users.forEach(ensureUserFields);
             books.forEach(ensureBookFields);
+            orders.forEach(ensureOrderFields);
 
             saveData();
 
             if (storedSession) {
                 const parsedSession = JSON.parse(storedSession);
+                if (
+                    parsedSession &&
+                    parsedSession.role === 'admin' &&
+                    String(parsedSession.email || '').toLowerCase() === ADMIN_ACCOUNT.email
+                ) {
+                    currentUser = { ...ADMIN_ACCOUNT };
+                    routeUser();
+                    return;
+                }
                 const matchedUser = users.find(u => u.id === parsedSession.id);
-                currentUser = matchedUser || parsedSession;
-                ensureUserFields(currentUser);
-                routeUser();
+                if (matchedUser) {
+                    currentUser = matchedUser;
+                    ensureUserFields(currentUser);
+                    routeUser();
+                } else {
+                    localStorage.removeItem('kb_session');
+                    updateAdminNavBtnState();
+                }
+            } else {
+                updateAdminNavBtnState();
             }
         }
 
         function ensureUserFields(user) {
+            if (!user.id) {
+                user.id = generateUniqueId(user.role === 'owner' ? 'DKK' : 'OKR');
+            }
             if (!Array.isArray(user.favorites)) user.favorites = [];
+            if (!user.favoriteMeta || typeof user.favoriteMeta !== 'object') user.favoriteMeta = {};
+            user.favorites.forEach(bookId => {
+                if (!user.favoriteMeta[bookId] || !user.favoriteMeta[bookId].id) {
+                    user.favoriteMeta[bookId] = {
+                        id: generateUniqueId('BGN'),
+                        createdAt: Date.now()
+                    };
+                }
+            });
             if (!Array.isArray(user.cart)) user.cart = [];
+            user.cart.forEach(c => {
+                if (!c.id) c.id = generateUniqueId('SPT');
+                if (typeof c.createdAt !== 'number') c.createdAt = Date.now();
+            });
             if (!Array.isArray(user.shopPhotos)) user.shopPhotos = [];
+            if (typeof user.createdAt !== 'number' || isNaN(user.createdAt)) {
+                const idMatch = String(user.id || '').match(/^u_(\d+)$/);
+                user.createdAt = idMatch ? parseInt(idMatch[1], 10) : Date.now();
+            }
         }
 
         function ensureBookFields(book) {
+            if (!book.id) {
+                book.id = generateUniqueId('KTP');
+            }
             if (typeof book.soldCount !== 'number' || isNaN(book.soldCount)) {
                 book.soldCount = 0;
             }
             if (typeof book.createdAt !== 'number' || isNaN(book.createdAt)) {
                 const idMatch = String(book.id || '').match(/^b_(\d+)$/);
-                book.createdAt = idMatch ? parseInt(idMatch[1], 10) : 0;
+                book.createdAt = idMatch ? parseInt(idMatch[1], 10) : Date.now();
             }
+        }
+
+        function ensureOrderFields(order) {
+            if (!order.id) {
+                order.id = generateUniqueId('SIP');
+            }
+            if (!Array.isArray(order.items)) order.items = [];
+            if (typeof order.totalAmount !== 'number' || isNaN(order.totalAmount)) {
+                order.totalAmount = order.items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
+            }
+            if (!order.status || !ORDER_STATUSES.includes(order.status)) {
+                order.status = 'Onaylandı';
+            }
+            if (typeof order.note !== 'string') order.note = '';
+            if (typeof order.createdAt !== 'number' || isNaN(order.createdAt)) {
+                order.createdAt = Date.now();
+            }
+        }
+
+        // Zorunlu Alan ve Form Doğrulama Yardımcıları
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
+        }
+
+        function setFieldError(inputId, message) {
+            const input = document.getElementById(inputId);
+            const errEl = document.getElementById(inputId + 'Error');
+            if (input) input.classList.add('is-invalid');
+            if (errEl) {
+                errEl.textContent = message;
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function clearFieldError(inputId) {
+            const input = document.getElementById(inputId);
+            const errEl = document.getElementById(inputId + 'Error');
+            if (input) input.classList.remove('is-invalid');
+            if (errEl) {
+                errEl.textContent = '';
+                errEl.classList.add('hidden');
+            }
+        }
+
+        function clearFormErrors(ids) {
+            ids.forEach(clearFieldError);
+        }
+
+        function validateAccountFields({ role, nameId, emailId, passwordId, shopNameId, shopAddressId, excludeUserId, alertId }) {
+            const fieldsToClear = [nameId, emailId, passwordId];
+            if (shopNameId) fieldsToClear.push(shopNameId);
+            if (shopAddressId) fieldsToClear.push(shopAddressId);
+            clearFormErrors(fieldsToClear);
+
+            const name = document.getElementById(nameId).value.trim();
+            const emailRaw = document.getElementById(emailId).value.trim();
+            const email = emailRaw.toLowerCase();
+            const password = document.getElementById(passwordId).value;
+            const shopName = shopNameId ? document.getElementById(shopNameId).value.trim() : '';
+            const shopAddress = shopAddressId ? document.getElementById(shopAddressId).value.trim() : '';
+
+            let firstInvalid = null;
+            const markInvalid = (id, msg) => {
+                setFieldError(id, msg);
+                if (!firstInvalid) firstInvalid = id;
+            };
+
+            if (!name) {
+                markInvalid(nameId, 'Ad Soyad alanı zorunludur.');
+            }
+            if (!emailRaw) {
+                markInvalid(emailId, 'E-posta adresi alanı zorunludur.');
+            } else if (!isValidEmail(emailRaw)) {
+                markInvalid(emailId, 'Lütfen geçerli bir e-posta adresi girin (örn: ad@site.com).');
+            } else if (email === ADMIN_ACCOUNT.email) {
+                markInvalid(emailId, 'Bu e-posta adresi yönetici hesabı için ayrılmıştır.');
+            } else if (users.some(u => u.email.toLowerCase() === email && u.id !== excludeUserId)) {
+                markInvalid(emailId, 'Bu e-posta adresi zaten başka bir hesapta kayıtlı.');
+            }
+
+            if (!password || !password.trim()) {
+                markInvalid(passwordId, 'Şifre alanı zorunludur.');
+            } else if (password.length < 4) {
+                markInvalid(passwordId, 'Şifre en az 4 karakter olmalıdır.');
+            }
+
+            if (role === 'owner') {
+                if (shopNameId && !shopName) {
+                    markInvalid(shopNameId, 'Dükkan / Kitabevi adı zorunludur.');
+                }
+                if (shopAddressId && !shopAddress) {
+                    markInvalid(shopAddressId, 'Dükkan adresi ve iletişim bilgisi zorunludur.');
+                }
+            }
+
+            if (firstInvalid) {
+                const el = document.getElementById(firstInvalid);
+                if (el) el.focus();
+                if (alertId) {
+                    showAlert(alertId, 'Lütfen kırmızı ile işaretlenen zorunlu alanları eksiksiz ve doğru doldurun.', 'error');
+                }
+                return { valid: false };
+            }
+
+            return { valid: true, name, email, password, shopName, shopAddress };
         }
 
         function getBookLikeCount(bookId) {
@@ -1914,6 +3698,7 @@
             try {
                 localStorage.setItem('kb_users', JSON.stringify(users));
                 localStorage.setItem('kb_books', JSON.stringify(books));
+                localStorage.setItem('kb_orders', JSON.stringify(orders));
                 return true;
             } catch (err) {
                 return false;
@@ -1923,6 +3708,7 @@
         // Giriş / Kayıt Sekme Geçişi
         function switchAuthTab(tab) {
             hideAlert('authAlert');
+            clearFormErrors(['loginEmail', 'loginPassword', 'regName', 'regEmail', 'regPassword', 'regShopName', 'regShopAddress']);
             const isLogin = tab === 'login';
             document.getElementById('tabLogin').classList.toggle('active', isLogin);
             document.getElementById('tabRegister').classList.toggle('active', !isLogin);
@@ -1935,6 +3721,7 @@
             selectedRegisterRole = role;
             document.getElementById('roleUserLabel').classList.toggle('selected', role === 'user');
             document.getElementById('roleOwnerLabel').classList.toggle('selected', role === 'owner');
+            clearFormErrors(['regShopName', 'regShopAddress']);
 
             const shopFields = document.getElementById('shopExtraFields');
             const shopNameInput = document.getElementById('regShopName');
@@ -1951,48 +3738,93 @@
             }
         }
 
-        // Kayıt İşlemi
+        // Kayıt İşlemi (Zorunlu Alan Kontrollü)
         function handleRegister(e) {
             e.preventDefault();
-            const name = document.getElementById('regName').value.trim();
-            const email = document.getElementById('regEmail').value.trim().toLowerCase();
-            const password = document.getElementById('regPassword').value;
-            const shopName = document.getElementById('regShopName').value.trim();
-            const shopAddress = document.getElementById('regShopAddress').value.trim();
+            hideAlert('authAlert');
 
-            if (users.some(u => u.email === email)) {
-                showAlert('authAlert', 'Bu e-posta adresi zaten kayıtlı!', 'error');
-                return;
-            }
+            const check = validateAccountFields({
+                role: selectedRegisterRole,
+                nameId: 'regName',
+                emailId: 'regEmail',
+                passwordId: 'regPassword',
+                shopNameId: 'regShopName',
+                shopAddressId: 'regShopAddress',
+                excludeUserId: null,
+                alertId: 'authAlert'
+            });
+            if (!check.valid) return;
 
             const newUser = {
-                id: 'u_' + Date.now(),
-                name,
-                email,
-                password,
+                id: generateUniqueId(selectedRegisterRole === 'owner' ? 'DKK' : 'OKR'),
+                name: check.name,
+                email: check.email,
+                password: check.password,
                 role: selectedRegisterRole,
-                shopName: selectedRegisterRole === 'owner' ? shopName : null,
-                shopAddress: selectedRegisterRole === 'owner' ? shopAddress : null,
+                shopName: selectedRegisterRole === 'owner' ? check.shopName : null,
+                shopAddress: selectedRegisterRole === 'owner' ? check.shopAddress : null,
                 favorites: [],
+                favoriteMeta: {},
                 cart: [],
-                shopPhotos: []
+                shopPhotos: [],
+                createdAt: Date.now()
             };
 
             users.push(newUser);
+            lastShopListSignature = '';
             saveData();
+
+            e.target.reset();
+            selectRole('user');
 
             currentUser = newUser;
             saveSessionLight(currentUser);
             routeUser();
         }
 
-        // Giriş İşlemi
+        // Giriş İşlemi (Zorunlu Alan Kontrollü)
         function handleLogin(e) {
             e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            hideAlert('authAlert');
+            clearFormErrors(['loginEmail', 'loginPassword']);
+
+            const emailRaw = document.getElementById('loginEmail').value.trim();
+            const email = emailRaw.toLowerCase();
             const password = document.getElementById('loginPassword').value;
 
-            const found = users.find(u => u.email === email && u.password === password);
+            let firstInvalid = null;
+            if (!emailRaw) {
+                setFieldError('loginEmail', 'E-posta adresi alanı zorunludur.');
+                firstInvalid = 'loginEmail';
+            } else if (!isValidEmail(emailRaw)) {
+                setFieldError('loginEmail', 'Lütfen geçerli bir e-posta adresi girin.');
+                firstInvalid = 'loginEmail';
+            }
+
+            if (!password || !password.trim()) {
+                setFieldError('loginPassword', 'Şifre alanı zorunludur.');
+                if (!firstInvalid) firstInvalid = 'loginPassword';
+            }
+
+            if (firstInvalid) {
+                document.getElementById(firstInvalid).focus();
+                showAlert('authAlert', 'Lütfen zorunlu giriş alanlarını doldurun.', 'error');
+                return;
+            }
+
+            if (email === ADMIN_ACCOUNT.email) {
+                if (password !== ADMIN_ACCOUNT.password) {
+                    showAlert('authAlert', 'Hatalı e-posta veya şifre girdiniz.', 'error');
+                    return;
+                }
+                currentUser = { ...ADMIN_ACCOUNT };
+                saveSessionLight(currentUser);
+                e.target.reset();
+                routeUser();
+                return;
+            }
+
+            const found = users.find(u => u.email.toLowerCase() === email && u.password === password);
             if (!found) {
                 showAlert('authAlert', 'Hatalı e-posta veya şifre girdiniz.', 'error');
                 return;
@@ -2001,25 +3833,35 @@
             ensureUserFields(found);
             currentUser = found;
             saveSessionLight(currentUser);
+            e.target.reset();
             routeUser();
         }
 
         // Çıkış İşlemi
         function logout() {
             closeGalleryModal();
+            closeAllAdminModals();
+            adminOpen = false;
             currentUser = null;
             ownerViewingSearch = false;
             profileOpen = false;
             localStorage.removeItem('kb_session');
+            document.getElementById('adminSection').classList.add('hidden');
+            document.getElementById('mainContainer').classList.remove('admin-mode');
             document.getElementById('userBar').classList.add('hidden');
             document.getElementById('ownerSection').classList.add('hidden');
             document.getElementById('userSection').classList.add('hidden');
             document.getElementById('profileSection').classList.add('hidden');
             document.getElementById('authSection').classList.remove('hidden');
+            updateAdminNavBtnState();
         }
 
         // Kullanıcı Rolüne Göre Ekran Yönlendirme
         function routeUser() {
+            adminOpen = false;
+            document.getElementById('adminSection').classList.add('hidden');
+            document.getElementById('mainContainer').classList.remove('admin-mode');
+
             profileOpen = false;
             document.getElementById('authSection').classList.add('hidden');
             document.getElementById('profileSection').classList.add('hidden');
@@ -2030,28 +3872,46 @@
 
             const badge = document.getElementById('roleBadge');
             const toggleBtn = document.getElementById('toggleViewBtn');
+            const profileBtn = document.getElementById('profileNavBtn');
 
-            if (currentUser.role === 'owner') {
+            if (isAdminUser()) {
+                badge.textContent = '🛡️ Admin';
+                badge.classList.remove('owner');
+                badge.classList.add('admin');
+                toggleBtn.classList.add('hidden');
+                profileBtn.classList.add('hidden');
+                document.getElementById('ownerSection').classList.add('hidden');
+                document.getElementById('userSection').classList.add('hidden');
+                updateAdminNavBtnState();
+                openAdminPanel('dashboard');
+            } else if (currentUser.role === 'owner') {
                 badge.textContent = '🏪 Dükkan Sahibi';
+                badge.classList.remove('admin');
                 badge.classList.add('owner');
                 toggleBtn.classList.remove('hidden');
+                profileBtn.classList.remove('hidden');
                 ownerViewingSearch = false;
                 toggleBtn.textContent = '🔍 Tüm Dükkanlarda Ara';
                 document.getElementById('ownerSection').classList.remove('hidden');
                 document.getElementById('userSection').classList.add('hidden');
+                updateAdminNavBtnState();
                 renderOwnerDashboard();
             } else {
                 badge.textContent = '👤 Kitapsever';
                 badge.classList.remove('owner');
+                badge.classList.remove('admin');
                 toggleBtn.classList.add('hidden');
+                profileBtn.classList.remove('hidden');
                 document.getElementById('ownerSection').classList.add('hidden');
                 document.getElementById('userSection').classList.remove('hidden');
+                updateAdminNavBtnState();
                 renderUserBooks();
             }
         }
 
         // Dükkan Sahibinin Arama Ekranına Geçişi
         function toggleOwnerSearchView() {
+            if (adminOpen) closeAdminPanel();
             profileOpen = false;
             document.getElementById('profileSection').classList.add('hidden');
             ownerViewingSearch = !ownerViewingSearch;
@@ -2338,8 +4198,13 @@
             const shelf = document.getElementById('bookShelf').value.trim() || 'Belirtilmedi';
             const now = Date.now();
 
+            if (!title || !author || isNaN(stock) || stock < 0 || isNaN(price) || price <= 0) {
+                showAlert('ownerAlert', 'Lütfen kitap adı, yazar, geçerli stok ve fiyat bilgilerini doldurun.', 'error');
+                return;
+            }
+
             const newBook = {
-                id: 'b_' + now,
+                id: generateUniqueId('KTP'),
                 ownerId: currentUser.id,
                 shopName: currentUser.shopName,
                 shopAddress: currentUser.shopAddress,
@@ -2384,9 +4249,30 @@
             }
         }
 
+        // Kitap silindiğinde kullanıcıların beğeni ve sepetlerinden temizle
+        function cleanupBookReferences(bookId) {
+            users.forEach(u => {
+                ensureUserFields(u);
+                u.favorites = u.favorites.filter(id => id !== bookId);
+                if (u.favoriteMeta && u.favoriteMeta[bookId]) {
+                    delete u.favoriteMeta[bookId];
+                }
+                u.cart = u.cart.filter(c => c.bookId !== bookId);
+            });
+            if (currentUser) {
+                const updated = users.find(u => u.id === currentUser.id);
+                if (updated) {
+                    currentUser = updated;
+                    saveSessionLight(currentUser);
+                    updateNavCartBadge();
+                }
+            }
+        }
+
         // Dükkan Sahibi: Kitap Silme
         function deleteBook(bookId) {
             books = books.filter(b => !(b.id === bookId && b.ownerId === currentUser.id));
+            cleanupBookReferences(bookId);
             saveData();
             renderOwnerDashboard();
         }
@@ -2602,6 +4488,13 @@
                             <span class="price-label">Dükkan Satış Fiyatı</span>
                             <span class="price-tag">${book.price.toFixed(2)} ₺</span>
                         </div>
+                        ${isAdminUser() ? `
+                        <div class="book-actions">
+                            <button class="btn btn-outline" style="width:100%;" onclick="openAdminPanel('books'); openAdminEditBookModal('${book.id}')">
+                                ✏️ Admin Panelinde Düzenle
+                            </button>
+                        </div>
+                        ` : `
                         <div class="book-actions">
                             <button class="btn-fav ${isFav ? 'active' : ''}" onclick="toggleFavorite('${book.id}')">
                                 ${isFav ? '❤️ Beğenildi' : '🤍 Beğen'}
@@ -2610,14 +4503,16 @@
                                 ${book.stock > 0 ? (inCartQty > 0 ? `🛒 Sepette (${inCartQty})` : '🛒 Sepete Ekle') : 'Stokta Yok'}
                             </button>
                         </div>
+                        `}
                     </div>
                 </div>
                 `;
             }).join('');
         }
 
-        // --- PROFİL, BEĞENİ VE SEPET FONKSİYONLARI ---
+        // --- PROFİL, BEĞENİ, SEPET VE SİPARİŞ FONKSİYONLARI ---
         function toggleProfileView() {
+            if (adminOpen) closeAdminPanel();
             profileOpen = !profileOpen;
 
             if (profileOpen) {
@@ -2640,16 +4535,23 @@
         function switchProfileTab(tab) {
             activeProfileTab = tab;
             const isCart = tab === 'cart';
+            const isFav = tab === 'favorites';
+            const isOrders = tab === 'orders';
             document.getElementById('tabCartBtn').classList.toggle('active', isCart);
-            document.getElementById('tabFavBtn').classList.toggle('active', !isCart);
+            document.getElementById('tabFavBtn').classList.toggle('active', isFav);
+            document.getElementById('tabOrdersBtn').classList.toggle('active', isOrders);
             document.getElementById('profileCartPanel').classList.toggle('hidden', !isCart);
-            document.getElementById('profileFavoritesPanel').classList.toggle('hidden', isCart);
+            document.getElementById('profileFavoritesPanel').classList.toggle('hidden', !isFav);
+            document.getElementById('profileOrdersPanel').classList.toggle('hidden', !isOrders);
         }
 
         function handleProfileUpdate(e) {
             e.preventDefault();
             const newName = document.getElementById('profileNameInput').value.trim();
-            if (!newName) return;
+            if (!newName) {
+                showAlert('profileAlert', 'Ad Soyad alanı boş bırakılamaz.', 'error');
+                return;
+            }
 
             currentUser.name = newName;
             document.getElementById('welcomeText').textContent = newName;
@@ -2662,8 +4564,15 @@
             const idx = currentUser.favorites.indexOf(bookId);
             if (idx === -1) {
                 currentUser.favorites.push(bookId);
+                currentUser.favoriteMeta[bookId] = {
+                    id: generateUniqueId('BGN'),
+                    createdAt: Date.now()
+                };
             } else {
                 currentUser.favorites.splice(idx, 1);
+                if (currentUser.favoriteMeta && currentUser.favoriteMeta[bookId]) {
+                    delete currentUser.favoriteMeta[bookId];
+                }
             }
             syncCurrentUser();
             if (profileOpen) {
@@ -2684,7 +4593,12 @@
                     existing.qty += 1;
                 }
             } else {
-                currentUser.cart.push({ bookId, qty: 1 });
+                currentUser.cart.push({
+                    id: generateUniqueId('SPT'),
+                    bookId,
+                    qty: 1,
+                    createdAt: Date.now()
+                });
             }
 
             syncCurrentUser();
@@ -2734,16 +4648,39 @@
                 return;
             }
 
-            validItems.forEach(({ item, book }) => {
+            const orderItems = validItems.map(({ item, book }) => {
                 ensureBookFields(book);
                 book.stock = Math.max(0, book.stock - item.qty);
                 book.soldCount += item.qty;
+                return {
+                    bookId: book.id,
+                    title: book.title,
+                    author: book.author,
+                    ownerId: book.ownerId,
+                    shopName: book.shopName,
+                    price: book.price,
+                    qty: item.qty
+                };
             });
 
+            const totalAmount = orderItems.reduce((sum, it) => sum + it.price * it.qty, 0);
+            const newOrder = {
+                id: generateUniqueId('SIP'),
+                userId: currentUser.id,
+                userName: currentUser.name,
+                userEmail: currentUser.email,
+                items: orderItems,
+                totalAmount,
+                status: 'Onaylandı',
+                note: '',
+                createdAt: Date.now()
+            };
+
+            orders.unshift(newOrder);
             currentUser.cart = [];
             syncCurrentUser();
             renderProfile();
-            showAlert('cartAlert', 'Siparişiniz onaylandı ve dükkan stokları güncellendi!', 'success');
+            showAlert('cartAlert', `Siparişiniz (${newOrder.id}) onaylandı ve dükkan stokları güncellendi!`, 'success');
         }
 
         function updateNavCartBadge() {
@@ -2777,9 +4714,14 @@
                 .map(id => books.find(b => b.id === id))
                 .filter(Boolean);
 
+            const myOrders = orders
+                .filter(o => o.userId === currentUser.id)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
             const totalCartCount = cartItems.reduce((sum, entry) => sum + entry.qty, 0);
             document.getElementById('cartTabCount').textContent = totalCartCount;
             document.getElementById('favTabCount').textContent = favBooks.length;
+            document.getElementById('ordersTabCount').textContent = myOrders.length;
 
             // Sepet Paneli
             const cartPanel = document.getElementById('profileCartPanel');
@@ -2851,20 +4793,1548 @@
                 `).join('');
             }
 
+            // Sipariş Geçmişi Paneli
+            const ordersPanel = document.getElementById('profileOrdersPanel');
+            if (myOrders.length === 0) {
+                ordersPanel.innerHTML = `
+                    <div class="empty-state" style="padding:2rem;">
+                        <h3>Henüz bir siparişiniz bulunmuyor.</h3>
+                        <p style="margin-top:0.4rem;">Sepetinizi onayladığınızda sipariş geçmişiniz burada listelenir.</p>
+                    </div>
+                `;
+            } else {
+                ordersPanel.innerHTML = myOrders.map(ord => `
+                    <div class="profile-item">
+                        <div class="profile-item-info">
+                            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+                                <span class="id-badge">${escapeHtml(ord.id)}</span>
+                                <span class="status-badge ${getOrderStatusClass(ord.status)}">${escapeHtml(ord.status)}</span>
+                                <span style="display:inline; font-size:0.76rem; margin:0;">🕒 ${formatDateTime(ord.createdAt)}</span>
+                            </div>
+                            ${ord.items.map(it => `
+                                <span>• <strong>${escapeHtml(it.title)}</strong> (${escapeHtml(it.shopName || 'Dükkan')}) × ${it.qty} adet — ${(it.price * it.qty).toFixed(2)} ₺</span>
+                            `).join('')}
+                            ${ord.note ? `<span style="color:var(--cyan);">📝 Not: ${escapeHtml(ord.note)}</span>` : ''}
+                        </div>
+                        <div class="profile-item-controls">
+                            <span class="price-tag" style="font-size:1.15rem;">${ord.totalAmount.toFixed(2)} ₺</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
             switchProfileTab(activeProfileTab);
         }
 
+        // ==========================================================
+        // ADMİN PANELİ YÖNETİM SİSTEMİ
+        // ==========================================================
+
+        function formatDateTime(ts) {
+            if (!ts) return '-';
+            try {
+                return new Date(ts).toLocaleString('tr-TR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch (e) {
+                return '-';
+            }
+        }
+
+        function getOrderStatusClass(status) {
+            if (status === 'Teslim Edildi' || status === 'Onaylandı') return 'status-ok';
+            if (status === 'Hazırlanıyor') return 'status-warn';
+            if (status === 'Kargoda') return 'status-info';
+            if (status === 'İptal Edildi') return 'status-cancel';
+            return 'status-info';
+        }
+
+        function updateAdminNavBtnState() {
+            const btn = document.getElementById('adminNavBtn');
+            if (!btn) return;
+            if (!isAdminUser()) {
+                btn.classList.add('hidden');
+                btn.classList.remove('active');
+                return;
+            }
+            btn.classList.remove('hidden');
+            btn.classList.toggle('active', adminOpen);
+            btn.textContent = adminOpen ? '🏠 Ana Sayfaya Dön' : '🛡️ Admin Paneli';
+        }
+
+        function toggleAdminPanel() {
+            if (!isAdminUser()) return;
+            if (adminOpen) {
+                closeAdminPanel();
+            } else {
+                openAdminPanel('dashboard');
+            }
+        }
+
+        function openAdminPanel(tab) {
+            if (!isAdminUser()) return;
+            closeGalleryModal();
+            adminOpen = true;
+            activeAdminTab = tab || 'dashboard';
+
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('ownerSection').classList.add('hidden');
+            document.getElementById('userSection').classList.add('hidden');
+            document.getElementById('profileSection').classList.add('hidden');
+            document.getElementById('adminSection').classList.remove('hidden');
+            document.getElementById('mainContainer').classList.add('admin-mode');
+
+            updateAdminNavBtnState();
+            switchAdminTab(activeAdminTab);
+        }
+
+        function closeAdminPanel() {
+            closeAllAdminModals();
+            adminOpen = false;
+            document.getElementById('adminSection').classList.add('hidden');
+            document.getElementById('mainContainer').classList.remove('admin-mode');
+            updateAdminNavBtnState();
+
+            if (isAdminUser()) {
+                document.getElementById('userBar').classList.remove('hidden');
+                document.getElementById('ownerSection').classList.add('hidden');
+                document.getElementById('profileSection').classList.add('hidden');
+                document.getElementById('authSection').classList.add('hidden');
+                document.getElementById('userSection').classList.remove('hidden');
+                renderUserBooks();
+                return;
+            }
+
+            if (currentUser) {
+                const fresh = users.find(u => u.id === currentUser.id);
+                if (!fresh) {
+                    logout();
+                    return;
+                }
+                currentUser = fresh;
+                ensureUserFields(currentUser);
+                saveSessionLight(currentUser);
+                document.getElementById('userBar').classList.remove('hidden');
+                document.getElementById('welcomeText').textContent = currentUser.name;
+                updateNavCartBadge();
+
+                if (profileOpen) {
+                    document.getElementById('profileSection').classList.remove('hidden');
+                    renderProfile();
+                } else if (currentUser.role === 'owner' && !ownerViewingSearch) {
+                    document.getElementById('ownerSection').classList.remove('hidden');
+                    renderOwnerDashboard();
+                } else {
+                    document.getElementById('userSection').classList.remove('hidden');
+                    renderUserBooks();
+                }
+            } else {
+                document.getElementById('userBar').classList.add('hidden');
+                document.getElementById('authSection').classList.remove('hidden');
+            }
+        }
+
+        function switchAdminTab(tab) {
+            activeAdminTab = tab;
+            const views = ['dashboard', 'create', 'readers', 'shops', 'books', 'activity', 'orders'];
+            views.forEach(v => {
+                const el = document.getElementById('adminView_' + v);
+                if (el) el.classList.toggle('hidden', v !== tab);
+            });
+
+            document.querySelectorAll('.admin-nav-btn[data-admin-tab]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-admin-tab') === tab);
+            });
+
+            refreshAllAdminViews();
+        }
+
+        function updateAdminSidebarCounts() {
+            const readersCount = users.filter(u => u.role === 'user').length;
+            const shopsCount = users.filter(u => u.role === 'owner').length;
+            const totalLikes = users.reduce((sum, u) => sum + (Array.isArray(u.favorites) ? u.favorites.filter(id => books.some(b => b.id === id)).length : 0), 0);
+            const totalCartRows = users.reduce((sum, u) => sum + (Array.isArray(u.cart) ? u.cart.filter(c => books.some(b => b.id === c.bookId)).length : 0), 0);
+
+            document.getElementById('navCountReaders').textContent = readersCount;
+            document.getElementById('navCountShops').textContent = shopsCount;
+            document.getElementById('navCountBooks').textContent = books.length;
+            document.getElementById('navCountActivity').textContent = totalLikes + totalCartRows;
+            document.getElementById('navCountOrders').textContent = orders.length;
+        }
+
+        function refreshAllAdminViews() {
+            updateAdminSidebarCounts();
+
+            if (activeAdminTab === 'dashboard') {
+                renderAdminDashboard();
+            } else if (activeAdminTab === 'create') {
+                renderAdminCreateView();
+            } else if (activeAdminTab === 'readers') {
+                renderAdminReaders();
+            } else if (activeAdminTab === 'shops') {
+                renderAdminShops();
+            } else if (activeAdminTab === 'books') {
+                renderAdminBooks();
+            } else if (activeAdminTab === 'activity') {
+                renderAdminActivity();
+            } else if (activeAdminTab === 'orders') {
+                renderAdminOrders();
+            }
+
+            if (activeReaderModalUserId && !document.getElementById('adminReaderActivityModal').classList.contains('hidden')) {
+                renderReaderModalContent();
+            }
+        }
+
+        // --- 5.1 DASHBOARD & SON EKLENEN KAYITLAR ---
+        function renderAdminDashboard() {
+            const readers = users.filter(u => u.role === 'user');
+            const shops = users.filter(u => u.role === 'owner');
+            const totalStock = books.reduce((sum, b) => sum + (Number(b.stock) || 0), 0);
+            const inStockBooks = books.filter(b => b.stock > 0).length;
+            const outOfStockBooks = books.length - inStockBooks;
+
+            const activeLikeUsers = readers.filter(u => Array.isArray(u.favorites) && u.favorites.some(id => books.some(b => b.id === id))).length;
+            const activeCartUsers = readers.filter(u => Array.isArray(u.cart) && u.cart.some(c => books.some(b => b.id === c.bookId))).length;
+            const shopsWithPhotos = shops.filter(s => Array.isArray(s.shopPhotos) && s.shopPhotos.length > 0).length;
+
+            const totalRevenue = orders
+                .filter(o => o.status !== 'İptal Edildi')
+                .reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
+            const totalSoldUnits = orders
+                .filter(o => o.status !== 'İptal Edildi')
+                .reduce((sum, o) => sum + o.items.reduce((s, it) => s + (Number(it.qty) || 0), 0), 0);
+
+            const totalLikes = users.reduce((sum, u) => sum + (Array.isArray(u.favorites) ? u.favorites.filter(id => books.some(b => b.id === id)).length : 0), 0);
+            const totalCartQty = users.reduce((sum, u) => sum + (Array.isArray(u.cart) ? u.cart.filter(c => books.some(b => b.id === c.bookId)).reduce((s, c) => s + c.qty, 0) : 0), 0);
+
+            document.getElementById('admStatReaders').textContent = readers.length;
+            document.getElementById('admStatReadersMeta').textContent = `${activeLikeUsers} okur kitap beğendi • ${activeCartUsers} okurun sepeti dolu`;
+
+            document.getElementById('admStatShops').textContent = shops.length;
+            const avgBooks = shops.length > 0 ? (books.length / shops.length).toFixed(1) : '0';
+            document.getElementById('admStatShopsMeta').textContent = `${shopsWithPhotos} fotoğraflı dükkan • Ort. ${avgBooks} kitap/dükkan`;
+
+            document.getElementById('admStatOrders').textContent = orders.length;
+            document.getElementById('admStatOrdersMeta').textContent = `Ciro: ${totalRevenue.toFixed(2)} ₺ • ${totalSoldUnits} adet kitap satıldı`;
+
+            document.getElementById('admStatBooks').textContent = books.length;
+            document.getElementById('admStatBooksMeta').textContent = `Toplam ${totalStock} adet stok • ${inStockBooks} stokta, ${outOfStockBooks} tükendi`;
+
+            document.getElementById('admStatEngagement').textContent = totalLikes + totalCartQty;
+            document.getElementById('admStatEngagementMeta').textContent = `❤️ ${totalLikes} beğeni • 🛒 ${totalCartQty} sepette ürün`;
+
+            document.getElementById('admStatAccounts').textContent = users.length;
+            document.getElementById('admStatAccountsMeta').textContent = `${readers.length} Okur + ${shops.length} Dükkan Sahibi`;
+
+            renderAdminRecentRecords();
+        }
+
+        function setRecentFilter(filter) {
+            adminRecentFilter = filter;
+            document.querySelectorAll('.filter-pill[data-recent-filter]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-recent-filter') === filter);
+            });
+            renderAdminRecentRecords();
+        }
+
+        function renderAdminRecentRecords() {
+            const items = [];
+
+            users.forEach(u => {
+                items.push({
+                    id: u.id,
+                    category: 'account',
+                    typeLabel: u.role === 'owner' ? '🏪 Dükkan' : '👤 Okur',
+                    typeClass: u.role === 'owner' ? 'type-shop' : 'type-reader',
+                    title: u.role === 'owner' ? (u.shopName || u.name) : u.name,
+                    detail: u.role === 'owner' ? `${u.name} • ${u.email}` : u.email,
+                    createdAt: u.createdAt || 0
+                });
+            });
+
+            books.forEach(b => {
+                items.push({
+                    id: b.id,
+                    category: 'book',
+                    typeLabel: '📚 Kitap',
+                    typeClass: 'type-book',
+                    title: b.title,
+                    detail: `${b.author} • ${b.shopName} • ${b.price.toFixed(2)} ₺ (Stok: ${b.stock})`,
+                    createdAt: b.createdAt || 0
+                });
+            });
+
+            orders.forEach(o => {
+                const count = o.items.reduce((s, it) => s + it.qty, 0);
+                items.push({
+                    id: o.id,
+                    category: 'order',
+                    typeLabel: '📦 Sipariş',
+                    typeClass: 'type-order',
+                    title: `${o.userName || 'Okur'} (${count} adet)`,
+                    detail: `${o.totalAmount.toFixed(2)} ₺ • Durum: ${o.status}`,
+                    createdAt: o.createdAt || 0
+                });
+            });
+
+            const filtered = items
+                .filter(it => adminRecentFilter === 'all' || it.category === adminRecentFilter)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                .slice(0, 12);
+
+            const tbody = document.getElementById('adminRecentTable');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">Henüz kayıt bulunmuyor. "Yeni Kayıt Ekle" bölümünden okur, dükkan veya kitap ekleyebilirsiniz.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(rec => `
+                <tr>
+                    <td><span class="id-badge">${escapeHtml(rec.id)}</span></td>
+                    <td><span class="type-badge ${rec.typeClass}">${rec.typeLabel}</span></td>
+                    <td><strong>${escapeHtml(rec.title)}</strong></td>
+                    <td style="color:var(--text-secondary); font-size:0.84rem;">${escapeHtml(rec.detail)}</td>
+                    <td style="color:var(--text-muted); font-size:0.82rem; white-space:nowrap;">${formatDateTime(rec.createdAt)}</td>
+                </tr>
+            `).join('');
+        }
+
+        // --- 5.2 VERİ EKLEME (HESAP & KİTAP) ---
+        function switchAdminCreateMode(mode) {
+            adminCreateMode = mode;
+            hideAlert('adminCreateAlert');
+            const isAcc = mode === 'account';
+            document.getElementById('subtabCreateAccount').classList.toggle('active', isAcc);
+            document.getElementById('subtabCreateBook').classList.toggle('active', !isAcc);
+            document.getElementById('adminCreateAccountForm').classList.toggle('hidden', !isAcc);
+            document.getElementById('adminCreateBookForm').classList.toggle('hidden', isAcc);
+            if (!isAcc) {
+                populateAdminShopSelect('admBookOwner');
+            }
+        }
+
+        function selectAdminCreateRole(role) {
+            adminCreateRole = role;
+            document.getElementById('admRoleUserLabel').classList.toggle('selected', role === 'user');
+            document.getElementById('admRoleOwnerLabel').classList.toggle('selected', role === 'owner');
+            clearFormErrors(['admAccShopName', 'admAccShopAddress']);
+
+            const extra = document.getElementById('admShopExtraFields');
+            const sName = document.getElementById('admAccShopName');
+            const sAddr = document.getElementById('admAccShopAddress');
+            if (role === 'owner') {
+                extra.classList.remove('hidden');
+                sName.required = true;
+                sAddr.required = true;
+            } else {
+                extra.classList.add('hidden');
+                sName.required = false;
+                sAddr.required = false;
+            }
+        }
+
+        function openCreateWithRole(role) {
+            switchAdminTab('create');
+            switchAdminCreateMode('account');
+            selectAdminCreateRole(role);
+        }
+
+        function openCreateBookTab() {
+            switchAdminTab('create');
+            switchAdminCreateMode('book');
+        }
+
+        function populateAdminShopSelect(selectId, selectedOwnerId) {
+            const select = document.getElementById(selectId);
+            if (!select) return;
+            const shops = users.filter(u => u.role === 'owner');
+            if (shops.length === 0) {
+                select.innerHTML = `<option value="">Önce bir dükkan hesabı ekleyin</option>`;
+                return;
+            }
+            select.innerHTML = `<option value="">-- Dükkan Seçin --</option>` +
+                shops.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.shopName)} (${escapeHtml(s.id)})</option>`).join('');
+            if (selectedOwnerId && shops.some(s => s.id === selectedOwnerId)) {
+                select.value = selectedOwnerId;
+            }
+        }
+
+        function handleAdminCreateAccount(e) {
+            e.preventDefault();
+            hideAlert('adminCreateAlert');
+
+            const check = validateAccountFields({
+                role: adminCreateRole,
+                nameId: 'admAccName',
+                emailId: 'admAccEmail',
+                passwordId: 'admAccPassword',
+                shopNameId: 'admAccShopName',
+                shopAddressId: 'admAccShopAddress',
+                excludeUserId: null,
+                alertId: 'adminCreateAlert'
+            });
+            if (!check.valid) return;
+
+            const newUser = {
+                id: generateUniqueId(adminCreateRole === 'owner' ? 'DKK' : 'OKR'),
+                name: check.name,
+                email: check.email,
+                password: check.password,
+                role: adminCreateRole,
+                shopName: adminCreateRole === 'owner' ? check.shopName : null,
+                shopAddress: adminCreateRole === 'owner' ? check.shopAddress : null,
+                favorites: [],
+                favoriteMeta: {},
+                cart: [],
+                shopPhotos: [],
+                createdAt: Date.now()
+            };
+
+            users.push(newUser);
+            lastShopListSignature = '';
+            saveData();
+
+            e.target.reset();
+            selectAdminCreateRole(adminCreateRole);
+            showAlert('adminCreateAlert', `${newUser.role === 'owner' ? 'Dükkan' : 'Okur'} hesabı (${newUser.id}) başarıyla eklendi ve otomatik olarak listelendi!`, 'success');
+            refreshAllAdminViews();
+        }
+
+        function handleAdminCreateBook(e) {
+            e.preventDefault();
+            hideAlert('adminCreateAlert');
+            clearFormErrors(['admBookOwner', 'admBookTitle', 'admBookAuthor', 'admBookStock', 'admBookPrice']);
+
+            const ownerId = document.getElementById('admBookOwner').value;
+            const title = document.getElementById('admBookTitle').value.trim();
+            const author = document.getElementById('admBookAuthor').value.trim();
+            const category = document.getElementById('admBookCategory').value;
+            const stockRaw = document.getElementById('admBookStock').value;
+            const priceRaw = document.getElementById('admBookPrice').value;
+            const shelf = document.getElementById('admBookShelf').value.trim() || 'Belirtilmedi';
+
+            const stock = parseInt(stockRaw, 10);
+            const price = parseFloat(priceRaw);
+            const owner = users.find(u => u.id === ownerId && u.role === 'owner');
+
+            let firstInvalid = null;
+            const mark = (id, msg) => { setFieldError(id, msg); if (!firstInvalid) firstInvalid = id; };
+
+            if (!owner) mark('admBookOwner', 'Lütfen kitabın ait olduğu dükkanı seçin.');
+            if (!title) mark('admBookTitle', 'Kitap adı zorunludur.');
+            if (!author) mark('admBookAuthor', 'Yazar adı zorunludur.');
+            if (stockRaw === '' || isNaN(stock) || stock < 0) mark('admBookStock', 'Geçerli bir stok adedi girin (0 veya üzeri).');
+            if (priceRaw === '' || isNaN(price) || price <= 0) mark('admBookPrice', 'Geçerli bir satış fiyatı girin (0\'dan büyük).');
+
+            if (firstInvalid) {
+                document.getElementById(firstInvalid).focus();
+                showAlert('adminCreateAlert', 'Lütfen zorunlu kitap alanlarını eksiksiz doldurun.', 'error');
+                return;
+            }
+
+            const newBook = {
+                id: generateUniqueId('KTP'),
+                ownerId: owner.id,
+                shopName: owner.shopName,
+                shopAddress: owner.shopAddress,
+                title,
+                author,
+                category,
+                stock,
+                price,
+                shelf,
+                soldCount: 0,
+                createdAt: Date.now()
+            };
+
+            books.unshift(newBook);
+            saveData();
+            e.target.reset();
+            document.getElementById('admBookStock').value = 5;
+            populateAdminShopSelect('admBookOwner', owner.id);
+            showAlert('adminCreateAlert', `"${title}" (${newBook.id}) başarıyla eklendi!`, 'success');
+            refreshAllAdminViews();
+        }
+
+        function renderAdminCreateView() {
+            populateAdminShopSelect('admBookOwner');
+            const sorted = [...users].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            document.getElementById('createLiveAccountsCount').textContent = `${sorted.length} Kayıt`;
+
+            const tbody = document.getElementById('adminCreateAccountsTable');
+            if (sorted.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">Henüz hesap kaydı yok. Soldaki formdan eklediğiniz hesaplar burada otomatik listelenir.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = sorted.map(u => `
+                <tr>
+                    <td><span class="id-badge">${escapeHtml(u.id)}</span></td>
+                    <td><span class="type-badge ${u.role === 'owner' ? 'type-shop' : 'type-reader'}">${u.role === 'owner' ? '🏪 Dükkan' : '👤 Okur'}</span></td>
+                    <td>
+                        <strong class="table-book-title">${escapeHtml(u.role === 'owner' ? (u.shopName || u.name) : u.name)}</strong>
+                        <span class="table-book-author">${u.role === 'owner' ? `Sahip: ${escapeHtml(u.name)}` : formatDateTime(u.createdAt)}</span>
+                    </td>
+                    <td style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(u.email)}</td>
+                    <td>
+                        <div class="action-group">
+                            <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditAccountModal('${u.id}')">✏️ Düzenle</button>
+                            <button type="button" class="btn btn-sm btn-danger" onclick="confirmDeleteAccount('${u.id}')">🗑️ Sil</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- 5.3 OKURLAR TABLOSU ---
+        function renderAdminReaders() {
+            const q = (document.getElementById('adminReaderSearch').value || '').trim().toLowerCase();
+            const readers = users
+                .filter(u => u.role === 'user')
+                .filter(u => !q || u.id.toLowerCase().includes(q) || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q))
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const tbody = document.getElementById('adminReadersTable');
+            if (readers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-muted);">Kayıtlı okur bulunamadı.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = readers.map(u => {
+                ensureUserFields(u);
+                const favBooks = u.favorites.map(id => books.find(b => b.id === id)).filter(Boolean);
+                const cartEntries = u.cart.map(c => ({ ...c, book: books.find(b => b.id === c.bookId) })).filter(e => e.book);
+                const cartQtyTotal = cartEntries.reduce((s, e) => s + e.qty, 0);
+                const userOrders = orders.filter(o => o.userId === u.id);
+                const userSpend = userOrders.filter(o => o.status !== 'İptal Edildi').reduce((s, o) => s + o.totalAmount, 0);
+
+                return `
+                    <tr>
+                        <td><span class="id-badge">${escapeHtml(u.id)}</span></td>
+                        <td>
+                            <strong class="table-book-title">${escapeHtml(u.name)}</strong>
+                            <span class="table-book-author">${escapeHtml(u.email)}</span>
+                            <div class="table-shelf">🕒 ${formatDateTime(u.createdAt)}</div>
+                        </td>
+                        <td>
+                            <strong>❤️ ${favBooks.length} kitap</strong>
+                            <div class="chip-list">
+                                ${favBooks.slice(0, 2).map(b => `<span class="mini-chip">${escapeHtml(b.title)}</span>`).join('')}
+                                ${favBooks.length > 2 ? `<span class="mini-chip">+${favBooks.length - 2}</span>` : ''}
+                            </div>
+                        </td>
+                        <td>
+                            <strong>🛒 ${cartQtyTotal} adet (${cartEntries.length} çeşit)</strong>
+                            <div class="chip-list">
+                                ${cartEntries.slice(0, 2).map(e => `<span class="mini-chip">${escapeHtml(e.book.title)} ×${e.qty}</span>`).join('')}
+                                ${cartEntries.length > 2 ? `<span class="mini-chip">+${cartEntries.length - 2}</span>` : ''}
+                            </div>
+                        </td>
+                        <td>
+                            <strong>📦 ${userOrders.length} sipariş</strong>
+                            <div class="table-shelf">${userSpend.toFixed(2)} ₺ toplam</div>
+                        </td>
+                        <td>
+                            <div class="action-group">
+                                <button type="button" class="btn btn-sm btn-detail" onclick="openReaderActivityModal('${u.id}', 'likes')">🔍 Detay / Yönet</button>
+                                <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditAccountModal('${u.id}')">✏️ Düzenle</button>
+                                <button type="button" class="btn btn-sm btn-danger" onclick="confirmDeleteAccount('${u.id}')">🗑️ Sil</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // --- 5.4 DÜKKANLAR TABLOSU ---
+        function renderAdminShops() {
+            const q = (document.getElementById('adminShopSearch').value || '').trim().toLowerCase();
+            const shops = users
+                .filter(u => u.role === 'owner')
+                .filter(u => !q ||
+                    u.id.toLowerCase().includes(q) ||
+                    (u.shopName || '').toLowerCase().includes(q) ||
+                    u.name.toLowerCase().includes(q) ||
+                    u.email.toLowerCase().includes(q) ||
+                    (u.shopAddress || '').toLowerCase().includes(q)
+                )
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const tbody = document.getElementById('adminShopsTable');
+            if (shops.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-muted);">Kayıtlı dükkan bulunamadı.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = shops.map(s => {
+                ensureUserFields(s);
+                const shopBooks = books.filter(b => b.ownerId === s.id);
+                const totalStock = shopBooks.reduce((sum, b) => sum + (Number(b.stock) || 0), 0);
+                return `
+                    <tr>
+                        <td><span class="id-badge">${escapeHtml(s.id)}</span></td>
+                        <td>
+                            <strong class="table-book-title">🏪 ${escapeHtml(s.shopName || '-')}</strong>
+                            <span class="table-book-author">👤 ${escapeHtml(s.name)} • ${escapeHtml(s.email)}</span>
+                        </td>
+                        <td style="max-width:260px; font-size:0.84rem; color:var(--text-secondary);">📍 ${escapeHtml(s.shopAddress || '-')}</td>
+                        <td>
+                            <strong>📚 ${shopBooks.length} kitap</strong>
+                            <div class="table-shelf">Toplam Stok: ${totalStock} adet</div>
+                        </td>
+                        <td><span class="mini-chip">📸 ${s.shopPhotos.length} / ${MAX_SHOP_PHOTOS}</span></td>
+                        <td>
+                            <div class="action-group">
+                                <button type="button" class="btn btn-sm btn-detail" onclick="filterAdminBooksByShop('${s.id}')">📚 Kitapları</button>
+                                <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditAccountModal('${s.id}')">✏️ Düzenle</button>
+                                <button type="button" class="btn btn-sm btn-danger" onclick="confirmDeleteAccount('${s.id}')">🗑️ Sil</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterAdminBooksByShop(ownerId) {
+            switchAdminTab('books');
+            const select = document.getElementById('adminBookShopFilter');
+            if (select) {
+                select.value = ownerId;
+                renderAdminBooks();
+            }
+        }
+
+        // --- 5.5 KİTAPLAR & STOK TABLOSU ---
+        function populateAdminBookShopFilter() {
+            const select = document.getElementById('adminBookShopFilter');
+            if (!select) return;
+            const prev = select.value;
+            const shops = users.filter(u => u.role === 'owner');
+            select.innerHTML = `<option value="all">Tüm Dükkanlar</option>` +
+                shops.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.shopName)} (${escapeHtml(s.id)})</option>`).join('');
+            select.value = shops.some(s => s.id === prev) ? prev : 'all';
+        }
+
+        function renderAdminBooks() {
+            populateAdminBookShopFilter();
+            const q = (document.getElementById('adminBookSearch').value || '').trim().toLowerCase();
+            const shopId = document.getElementById('adminBookShopFilter').value;
+            const cat = document.getElementById('adminBookCatFilter').value;
+
+            const list = books.filter(b => {
+                const matchQ = !q ||
+                    b.id.toLowerCase().includes(q) ||
+                    b.title.toLowerCase().includes(q) ||
+                    b.author.toLowerCase().includes(q) ||
+                    (b.shopName || '').toLowerCase().includes(q);
+                const matchShop = shopId === 'all' || b.ownerId === shopId;
+                const matchCat = cat === 'all' || b.category === cat;
+                return matchQ && matchShop && matchCat;
+            });
+
+            const tbody = document.getElementById('adminBooksTable');
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">Kriterlere uygun kitap bulunamadı.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(book => `
+                <tr>
+                    <td><span class="id-badge">${escapeHtml(book.id)}</span></td>
+                    <td>
+                        <strong class="table-book-title">${escapeHtml(book.title)}</strong>
+                        <span class="table-book-author">✍️ ${escapeHtml(book.author)}</span>
+                    </td>
+                    <td>
+                        <strong style="font-size:0.88rem;">🏪 ${escapeHtml(book.shopName || '-')}</strong>
+                        <div class="table-shelf">${escapeHtml(book.shopAddress || '')}</div>
+                    </td>
+                    <td>
+                        <span class="category-tag">${escapeHtml(book.category)}</span>
+                        <div class="table-shelf">📍 ${escapeHtml(book.shelf || 'Belirtilmedi')}</div>
+                    </td>
+                    <td>
+                        <input type="number" class="form-control" style="width:96px; padding:0.38rem 0.55rem;" value="${book.price}" min="0.5" step="0.5" onchange="adminUpdateBookPrice('${book.id}', this.value)">
+                    </td>
+                    <td>
+                        <div class="stock-control">
+                            <button type="button" class="stock-btn" onclick="adminChangeBookStock('${book.id}', -1)">-</button>
+                            <span class="stock-val ${book.stock > 0 ? 'in' : 'out'}">${book.stock}</span>
+                            <button type="button" class="stock-btn" onclick="adminChangeBookStock('${book.id}', 1)">+</button>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-group">
+                            <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditBookModal('${book.id}')">✏️ Düzenle</button>
+                            <button type="button" class="btn btn-sm btn-danger" onclick="confirmDeleteBook('${book.id}')">🗑️ Sil</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function adminChangeBookStock(bookId, delta) {
+            const book = books.find(b => b.id === bookId);
+            if (!book) return;
+            book.stock = Math.max(0, (Number(book.stock) || 0) + delta);
+            saveData();
+            refreshAllAdminViews();
+        }
+
+        function adminUpdateBookPrice(bookId, newPrice) {
+            const parsed = parseFloat(newPrice);
+            if (isNaN(parsed) || parsed <= 0) {
+                showAlert('adminGlobalAlert', 'Fiyat 0\'dan büyük geçerli bir sayı olmalıdır.', 'error');
+                renderAdminBooks();
+                return;
+            }
+            const book = books.find(b => b.id === bookId);
+            if (book) {
+                book.price = parsed;
+                saveData();
+                showAlert('adminGlobalAlert', `"${book.title}" fiyatı ${parsed.toFixed(2)} ₺ olarak güncellendi.`, 'success');
+            }
+        }
+
+        // --- 5.6 BEĞENİLER & SEPETLER ---
+        function populateActivitySelectors() {
+            const filterSel = document.getElementById('adminActivityUserFilter');
+            const prevFilter = filterSel.value;
+            const userOptions = users.map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name)} (${escapeHtml(u.id)}${u.role === 'owner' ? ' • Dükkan' : ''})</option>`).join('');
+
+            filterSel.innerHTML = `<option value="all">Tüm Kullanıcılar</option>` + userOptions;
+            filterSel.value = users.some(u => u.id === prevFilter) ? prevFilter : 'all';
+
+            const likeUser = document.getElementById('quickLikeUser');
+            const cartUser = document.getElementById('quickCartUser');
+            const prevLU = likeUser.value;
+            const prevCU = cartUser.value;
+            const emptyUserOpt = users.length === 0 ? `<option value="">Kayıtlı kullanıcı yok</option>` : userOptions;
+            likeUser.innerHTML = emptyUserOpt;
+            cartUser.innerHTML = emptyUserOpt;
+            if (users.some(u => u.id === prevLU)) likeUser.value = prevLU;
+            if (users.some(u => u.id === prevCU)) cartUser.value = prevCU;
+
+            const bookOptions = books.length === 0
+                ? `<option value="">Kayıtlı kitap yok</option>`
+                : books.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} — ${escapeHtml(b.shopName)} (${b.price.toFixed(2)} ₺ | Stok:${b.stock})</option>`).join('');
+
+            const likeBook = document.getElementById('quickLikeBook');
+            const cartBook = document.getElementById('quickCartBook');
+            const prevLB = likeBook.value;
+            const prevCB = cartBook.value;
+            likeBook.innerHTML = bookOptions;
+            cartBook.innerHTML = bookOptions;
+            if (books.some(b => b.id === prevLB)) likeBook.value = prevLB;
+            if (books.some(b => b.id === prevCB)) cartBook.value = prevCB;
+        }
+
+        function renderAdminActivity() {
+            populateActivitySelectors();
+            const selectedUserId = document.getElementById('adminActivityUserFilter').value;
+            const targetUsers = selectedUserId === 'all' ? users : users.filter(u => u.id === selectedUserId);
+
+            // Beğeniler satırları
+            const likeRows = [];
+            targetUsers.forEach(u => {
+                ensureUserFields(u);
+                u.favorites.forEach(bookId => {
+                    const book = books.find(b => b.id === bookId);
+                    if (!book) return;
+                    const meta = (u.favoriteMeta && u.favoriteMeta[bookId]) || { id: generateUniqueId('BGN'), createdAt: Date.now() };
+                    u.favoriteMeta[bookId] = meta;
+                    likeRows.push({ recordId: meta.id, user: u, book });
+                });
+            });
+
+            document.getElementById('admLikesCountBadge').textContent = `${likeRows.length} Kayıt`;
+            const likesTbody = document.getElementById('adminLikesTable');
+            if (likeRows.length === 0) {
+                likesTbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:1.75rem; color:var(--text-muted);">Beğeni kaydı bulunmuyor.</td></tr>`;
+            } else {
+                likesTbody.innerHTML = likeRows.map(row => `
+                    <tr>
+                        <td><span class="id-badge">${escapeHtml(row.recordId)}</span></td>
+                        <td>
+                            <strong class="table-book-title">${escapeHtml(row.user.name)}</strong>
+                            <span class="table-book-author">${escapeHtml(row.user.id)} • ${escapeHtml(row.user.email)}</span>
+                        </td>
+                        <td>
+                            <strong class="table-book-title">${escapeHtml(row.book.title)}</strong>
+                            <span class="table-book-author">${escapeHtml(row.book.id)} • ${escapeHtml(row.book.author)}</span>
+                        </td>
+                        <td style="font-size:0.85rem;">🏪 ${escapeHtml(row.book.shopName)}<div class="table-shelf">${row.book.price.toFixed(2)} ₺</div></td>
+                        <td>
+                            <div class="action-group">
+                                <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditActivityModal('like', '${row.user.id}', '${row.book.id}')">🔄 Değiştir</button>
+                                <button type="button" class="btn btn-sm btn-danger" onclick="adminRemoveLike('${row.user.id}', '${row.book.id}')">🗑️ Sil</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Sepet satırları
+            const cartRows = [];
+            targetUsers.forEach(u => {
+                ensureUserFields(u);
+                u.cart.forEach(c => {
+                    const book = books.find(b => b.id === c.bookId);
+                    if (!book) return;
+                    if (!c.id) c.id = generateUniqueId('SPT');
+                    cartRows.push({ recordId: c.id, user: u, book, qty: c.qty });
+                });
+            });
+
+            document.getElementById('admCartsCountBadge').textContent = `${cartRows.length} Kayıt`;
+            const cartsTbody = document.getElementById('adminCartsTable');
+            if (cartRows.length === 0) {
+                cartsTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:1.75rem; color:var(--text-muted);">Sepet kaydı bulunmuyor.</td></tr>`;
+            } else {
+                cartsTbody.innerHTML = cartRows.map(row => `
+                    <tr>
+                        <td><span class="id-badge">${escapeHtml(row.recordId)}</span></td>
+                        <td>
+                            <strong class="table-book-title">${escapeHtml(row.user.name)}</strong>
+                            <span class="table-book-author">${escapeHtml(row.user.id)} • ${escapeHtml(row.user.email)}</span>
+                        </td>
+                        <td>
+                            <strong class="table-book-title">${escapeHtml(row.book.title)}</strong>
+                            <span class="table-book-author">🏪 ${escapeHtml(row.book.shopName)} • ${row.book.price.toFixed(2)} ₺</span>
+                        </td>
+                        <td>
+                            <div class="stock-control">
+                                <button type="button" class="stock-btn" onclick="adminChangeUserCartQty('${row.user.id}', '${row.book.id}', -1)">-</button>
+                                <span class="stock-val in">${row.qty}</span>
+                                <button type="button" class="stock-btn" onclick="adminChangeUserCartQty('${row.user.id}', '${row.book.id}', 1)">+</button>
+                            </div>
+                        </td>
+                        <td><strong>${(row.book.price * row.qty).toFixed(2)} ₺</strong></td>
+                        <td>
+                            <div class="action-group">
+                                <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditActivityModal('cart', '${row.user.id}', '${row.book.id}')">✏️ Düzenle</button>
+                                <button type="button" class="btn btn-sm btn-danger" onclick="adminRemoveCartItem('${row.user.id}', '${row.book.id}')">🗑️ Sil</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function handleAdminAddLike() {
+            const userId = document.getElementById('quickLikeUser').value;
+            const bookId = document.getElementById('quickLikeBook').value;
+            const user = users.find(u => u.id === userId);
+            const book = books.find(b => b.id === bookId);
+            if (!user || !book) {
+                showAlert('adminGlobalAlert', 'Beğeni eklemek için geçerli kullanıcı ve kitap seçilmelidir.', 'error');
+                return;
+            }
+            ensureUserFields(user);
+            if (user.favorites.includes(bookId)) {
+                showAlert('adminGlobalAlert', 'Bu kullanıcı seçilen kitabı zaten beğenmiş.', 'error');
+                return;
+            }
+            user.favorites.push(bookId);
+            user.favoriteMeta[bookId] = { id: generateUniqueId('BGN'), createdAt: Date.now() };
+            syncIfCurrentUser(user);
+            saveData();
+            showAlert('adminGlobalAlert', `"${book.title}" kitabı ${user.name} beğenilerine eklendi.`, 'success');
+            refreshAllAdminViews();
+        }
+
+        function handleAdminAddCart() {
+            const userId = document.getElementById('quickCartUser').value;
+            const bookId = document.getElementById('quickCartBook').value;
+            const qty = parseInt(document.getElementById('quickCartQty').value, 10);
+            const user = users.find(u => u.id === userId);
+            const book = books.find(b => b.id === bookId);
+            if (!user || !book || isNaN(qty) || qty < 1) {
+                showAlert('adminGlobalAlert', 'Sepete eklemek için geçerli kullanıcı, kitap ve adet (en az 1) seçin.', 'error');
+                return;
+            }
+            ensureUserFields(user);
+            const existing = user.cart.find(c => c.bookId === bookId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                user.cart.push({ id: generateUniqueId('SPT'), bookId, qty, createdAt: Date.now() });
+            }
+            syncIfCurrentUser(user);
+            saveData();
+            showAlert('adminGlobalAlert', `"${book.title}" (×${qty}) ${user.name} sepetine eklendi.`, 'success');
+            refreshAllAdminViews();
+        }
+
+        function adminRemoveLike(userId, bookId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            ensureUserFields(user);
+            user.favorites = user.favorites.filter(id => id !== bookId);
+            if (user.favoriteMeta && user.favoriteMeta[bookId]) delete user.favoriteMeta[bookId];
+            syncIfCurrentUser(user);
+            saveData();
+            showAlert('adminGlobalAlert', 'Beğeni kaydı silindi.', 'success');
+            refreshAllAdminViews();
+        }
+
+        function adminChangeUserCartQty(userId, bookId, delta) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            ensureUserFields(user);
+            const item = user.cart.find(c => c.bookId === bookId);
+            if (!item) return;
+            const nextQty = item.qty + delta;
+            if (nextQty <= 0) {
+                adminRemoveCartItem(userId, bookId);
+                return;
+            }
+            item.qty = nextQty;
+            syncIfCurrentUser(user);
+            saveData();
+            refreshAllAdminViews();
+        }
+
+        function adminRemoveCartItem(userId, bookId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            ensureUserFields(user);
+            user.cart = user.cart.filter(c => c.bookId !== bookId);
+            syncIfCurrentUser(user);
+            saveData();
+            showAlert('adminGlobalAlert', 'Kitap kullanıcının sepetinden kaldırıldı.', 'success');
+            refreshAllAdminViews();
+        }
+
+        function openAdminEditActivityModal(type, userId, bookId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            ensureUserFields(user);
+
+            document.getElementById('editActType').value = type;
+            document.getElementById('editActUserId').value = userId;
+            document.getElementById('editActOldBookId').value = bookId;
+            document.getElementById('editActUserDisplay').value = `${user.name} (${user.id})`;
+            document.getElementById('editActModalTitle').textContent = type === 'like' ? '🔄 Beğenilen Kitabı Değiştir' : '✏️ Sepet Kaydını Düzenle';
+
+            const select = document.getElementById('editActBookSelect');
+            select.innerHTML = books.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} — ${escapeHtml(b.shopName)} (${b.price.toFixed(2)} ₺)</option>`).join('');
+            select.value = bookId;
+
+            const qtyGroup = document.getElementById('editActQtyGroup');
+            if (type === 'cart') {
+                const entry = user.cart.find(c => c.bookId === bookId);
+                document.getElementById('editActQty').value = entry ? entry.qty : 1;
+                qtyGroup.classList.remove('hidden');
+            } else {
+                qtyGroup.classList.add('hidden');
+            }
+
+            document.getElementById('adminEditActivityModal').classList.remove('hidden');
+        }
+
+        function handleAdminSaveActivity(e) {
+            e.preventDefault();
+            const type = document.getElementById('editActType').value;
+            const userId = document.getElementById('editActUserId').value;
+            const oldBookId = document.getElementById('editActOldBookId').value;
+            const newBookId = document.getElementById('editActBookSelect').value;
+
+            const user = users.find(u => u.id === userId);
+            if (!user || !newBookId) return;
+            ensureUserFields(user);
+
+            if (type === 'like') {
+                const oldMeta = (user.favoriteMeta && user.favoriteMeta[oldBookId]) || { id: generateUniqueId('BGN'), createdAt: Date.now() };
+                if (oldBookId !== newBookId) {
+                    user.favorites = user.favorites.filter(id => id !== oldBookId);
+                    if (user.favoriteMeta && user.favoriteMeta[oldBookId]) delete user.favoriteMeta[oldBookId];
+                    if (!user.favorites.includes(newBookId)) {
+                        user.favorites.push(newBookId);
+                        user.favoriteMeta[newBookId] = oldMeta;
+                    }
+                }
+            } else {
+                const qty = Math.max(1, parseInt(document.getElementById('editActQty').value, 10) || 1);
+                const oldIdx = user.cart.findIndex(c => c.bookId === oldBookId);
+                if (oldIdx !== -1) {
+                    if (oldBookId === newBookId) {
+                        user.cart[oldIdx].qty = qty;
+                    } else {
+                        const existingTarget = user.cart.find(c => c.bookId === newBookId);
+                        const keepId = user.cart[oldIdx].id || generateUniqueId('SPT');
+                        user.cart.splice(oldIdx, 1);
+                        if (existingTarget) {
+                            existingTarget.qty = qty;
+                        } else {
+                            user.cart.push({ id: keepId, bookId: newBookId, qty, createdAt: Date.now() });
+                        }
+                    }
+                }
+            }
+
+            syncIfCurrentUser(user);
+            saveData();
+            closeAdminModal('adminEditActivityModal');
+            showAlert('adminGlobalAlert', 'Kayıt başarıyla güncellendi.', 'success');
+            refreshAllAdminViews();
+        }
+
+        // --- 5.7 SİPARİŞ GEÇMİŞİ TABLOSU & DÜZENLEME ---
+        function renderAdminOrders() {
+            const q = (document.getElementById('adminOrderSearch').value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('adminOrderStatusFilter').value;
+
+            const list = orders
+                .filter(o => {
+                    const matchStatus = statusFilter === 'all' || o.status === statusFilter;
+                    const matchQ = !q ||
+                        o.id.toLowerCase().includes(q) ||
+                        (o.userName || '').toLowerCase().includes(q) ||
+                        (o.userEmail || '').toLowerCase().includes(q) ||
+                        o.items.some(it => (it.title || '').toLowerCase().includes(q) || (it.shopName || '').toLowerCase().includes(q));
+                    return matchStatus && matchQ;
+                })
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const tbody = document.getElementById('adminOrdersTable');
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">Sipariş kaydı bulunamadı. Okurlar sepetten sipariş onayladığında burada otomatik listelenir.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(ord => `
+                <tr>
+                    <td><span class="id-badge">${escapeHtml(ord.id)}</span></td>
+                    <td>
+                        <strong class="table-book-title">${escapeHtml(ord.userName || 'Bilinmeyen Okur')}</strong>
+                        <span class="table-book-author">${escapeHtml(ord.userId || '')} • ${escapeHtml(ord.userEmail || '')}</span>
+                    </td>
+                    <td>
+                        <div class="order-items-mini">
+                            ${ord.items.map(it => `
+                                <span class="order-item-line">• <strong>${escapeHtml(it.title)}</strong> (${escapeHtml(it.shopName || '-')}) × ${it.qty} (${it.price.toFixed(2)} ₺)</span>
+                            `).join('')}
+                            ${ord.note ? `<span class="order-item-line" style="color:var(--cyan);">📝 ${escapeHtml(ord.note)}</span>` : ''}
+                        </div>
+                    </td>
+                    <td><strong>${ord.totalAmount.toFixed(2)} ₺</strong></td>
+                    <td>
+                        <select class="form-control" style="padding:0.35rem 0.55rem; font-size:0.8rem; min-width:130px;" onchange="adminUpdateOrderStatus('${ord.id}', this.value)">
+                            ${ORDER_STATUSES.map(st => `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td style="font-size:0.8rem; color:var(--text-muted); white-space:nowrap;">${formatDateTime(ord.createdAt)}</td>
+                    <td>
+                        <div class="action-group">
+                            <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditOrderModal('${ord.id}')">✏️ Düzenle</button>
+                            <button type="button" class="btn btn-sm btn-danger" onclick="confirmDeleteOrder('${ord.id}')">🗑️ Sil</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function adminUpdateOrderStatus(orderId, newStatus) {
+            const ord = orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = newStatus;
+            saveData();
+            showAlert('adminGlobalAlert', `Sipariş (${ord.id}) durumu "${newStatus}" olarak güncellendi.`, 'success');
+            refreshAllAdminViews();
+        }
+
+        function openAdminEditOrderModal(orderId) {
+            const ord = orders.find(o => o.id === orderId);
+            if (!ord) return;
+
+            document.getElementById('editOrderId').value = ord.id;
+            document.getElementById('editOrderModalTitle').textContent = `📦 Sipariş Düzenle (${ord.id})`;
+            document.getElementById('editOrderMetaDisplay').value = `${ord.id} • ${ord.userName} (${ord.userEmail})`;
+            document.getElementById('editOrderStatus').value = ord.status;
+            document.getElementById('editOrderNote').value = ord.note || '';
+
+            editingOrderItems = ord.items.map(it => ({ ...it }));
+            renderEditOrderItems();
+            document.getElementById('adminEditOrderModal').classList.remove('hidden');
+        }
+
+        function renderEditOrderItems() {
+            const container = document.getElementById('editOrderItemsContainer');
+            if (editingOrderItems.length === 0) {
+                container.innerHTML = `<div style="padding:0.9rem; text-align:center; color:var(--text-muted); border:1px dashed var(--border); border-radius:12px;">Tüm kalemler kaldırıldı. Kaydederseniz sipariş boş kalacaktır veya siparişi silebilirsiniz.</div>`;
+            } else {
+                container.innerHTML = editingOrderItems.map((it, idx) => `
+                    <div class="order-edit-row">
+                        <div>
+                            <strong style="font-size:0.86rem; display:block;">${escapeHtml(it.title)}</strong>
+                            <small style="color:var(--text-muted); font-size:0.75rem;">🏪 ${escapeHtml(it.shopName || '-')}</small>
+                        </div>
+                        <input type="number" class="form-control" style="padding:0.35rem 0.5rem;" min="0.5" step="0.5" value="${it.price}" title="Birim Fiyat (₺)" oninput="updateEditOrderItem(${idx}, 'price', this.value)">
+                        <input type="number" class="form-control" style="padding:0.35rem 0.5rem;" min="1" value="${it.qty}" title="Adet" oninput="updateEditOrderItem(${idx}, 'qty', this.value)">
+                        <button type="button" class="btn btn-sm btn-danger" onclick="removeEditOrderItem(${idx})" title="Kalemi Kaldır">✕</button>
+                    </div>
+                `).join('');
+            }
+            const total = editingOrderItems.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
+            document.getElementById('editOrderTotalPreview').textContent = `${total.toFixed(2)} ₺`;
+        }
+
+        function updateEditOrderItem(idx, field, val) {
+            if (!editingOrderItems[idx]) return;
+            const parsed = field === 'qty' ? parseInt(val, 10) : parseFloat(val);
+            if (!isNaN(parsed) && parsed > 0) {
+                editingOrderItems[idx][field] = parsed;
+            }
+            const total = editingOrderItems.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
+            document.getElementById('editOrderTotalPreview').textContent = `${total.toFixed(2)} ₺`;
+        }
+
+        function removeEditOrderItem(idx) {
+            editingOrderItems.splice(idx, 1);
+            renderEditOrderItems();
+        }
+
+        function handleAdminSaveOrder(e) {
+            e.preventDefault();
+            const orderId = document.getElementById('editOrderId').value;
+            const ord = orders.find(o => o.id === orderId);
+            if (!ord) return;
+
+            if (editingOrderItems.length === 0) {
+                orders = orders.filter(o => o.id !== orderId);
+                saveData();
+                closeAdminModal('adminEditOrderModal');
+                showAlert('adminGlobalAlert', `Sipariş (${orderId}) tüm kalemleri kaldırıldığı için silindi.`, 'success');
+                refreshAllAdminViews();
+                return;
+            }
+
+            ord.status = document.getElementById('editOrderStatus').value;
+            ord.note = document.getElementById('editOrderNote').value.trim();
+            ord.items = editingOrderItems.map(it => ({ ...it }));
+            ord.totalAmount = ord.items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
+
+            saveData();
+            closeAdminModal('adminEditOrderModal');
+            showAlert('adminGlobalAlert', `Sipariş (${ord.id}) başarıyla güncellendi.`, 'success');
+            refreshAllAdminViews();
+        }
+
+        function confirmDeleteOrder(orderId) {
+            const ord = orders.find(o => o.id === orderId);
+            if (!ord) return;
+            openConfirmModal(
+                '🗑️ Siparişi Sil',
+                `<strong>${escapeHtml(ord.id)}</strong> numaralı (${ord.totalAmount.toFixed(2)} ₺) sipariş kaydını kalıcı olarak silmek istiyor musunuz?`,
+                () => {
+                    orders = orders.filter(o => o.id !== orderId);
+                    saveData();
+                    showAlert('adminGlobalAlert', `Sipariş (${orderId}) silindi.`, 'success');
+                    refreshAllAdminViews();
+                }
+            );
+        }
+
+        // --- OKUR AKTİVİTE DETAY MODALI ---
+        function openReaderActivityModal(userId, initialTab) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            activeReaderModalUserId = userId;
+            activeReaderModalTab = initialTab || 'likes';
+            document.getElementById('adminReaderActivityModal').classList.remove('hidden');
+            switchReaderModalTab(activeReaderModalTab);
+        }
+
+        function switchReaderModalTab(tab) {
+            activeReaderModalTab = tab;
+            document.getElementById('rmTabLikes').classList.toggle('active', tab === 'likes');
+            document.getElementById('rmTabCart').classList.toggle('active', tab === 'cart');
+            document.getElementById('rmTabOrders').classList.toggle('active', tab === 'orders');
+            renderReaderModalContent();
+        }
+
+        function renderReaderModalContent() {
+            const user = users.find(u => u.id === activeReaderModalUserId);
+            if (!user) {
+                closeAdminModal('adminReaderActivityModal');
+                return;
+            }
+            ensureUserFields(user);
+
+            document.getElementById('readerModalTitle').textContent = `👤 ${user.name} (${user.id})`;
+            document.getElementById('readerModalSummary').innerHTML = `E-posta: <strong>${escapeHtml(user.email)}</strong> • Kayıt Tarihi: <strong>${formatDateTime(user.createdAt)}</strong>`;
+
+            const content = document.getElementById('readerModalContent');
+
+            if (activeReaderModalTab === 'likes') {
+                const favBooks = user.favorites.map(id => books.find(b => b.id === id)).filter(Boolean);
+                if (favBooks.length === 0) {
+                    content.innerHTML = `<div class="empty-state" style="padding:1.8rem;"><h3>Bu okurun beğendiği kitap yok.</h3></div>`;
+                } else {
+                    content.innerHTML = `
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Kayıt ID</th><th>Kitap</th><th>Dükkan & Fiyat</th><th>İşlem</th></tr></thead>
+                                <tbody>
+                                    ${favBooks.map(b => {
+                                        const fid = (user.favoriteMeta && user.favoriteMeta[b.id] && user.favoriteMeta[b.id].id) || '-';
+                                        return `
+                                            <tr>
+                                                <td><span class="id-badge">${escapeHtml(fid)}</span></td>
+                                                <td><strong>${escapeHtml(b.title)}</strong><div class="table-shelf">${escapeHtml(b.author)}</div></td>
+                                                <td>🏪 ${escapeHtml(b.shopName)} • ${b.price.toFixed(2)} ₺</td>
+                                                <td>
+                                                    <div class="action-group">
+                                                        <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditActivityModal('like', '${user.id}', '${b.id}')">🔄 Değiştir</button>
+                                                        <button type="button" class="btn btn-sm btn-danger" onclick="adminRemoveLike('${user.id}', '${b.id}')">🗑️ Sil</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+            } else if (activeReaderModalTab === 'cart') {
+                const cartEntries = user.cart.map(c => ({ ...c, book: books.find(b => b.id === c.bookId) })).filter(e => e.book);
+                if (cartEntries.length === 0) {
+                    content.innerHTML = `<div class="empty-state" style="padding:1.8rem;"><h3>Bu okurun sepeti boş.</h3></div>`;
+                } else {
+                    content.innerHTML = `
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Kayıt ID</th><th>Kitap</th><th>Adet</th><th>Tutar</th><th>İşlem</th></tr></thead>
+                                <tbody>
+                                    ${cartEntries.map(e => `
+                                        <tr>
+                                            <td><span class="id-badge">${escapeHtml(e.id || '-')}</span></td>
+                                            <td><strong>${escapeHtml(e.book.title)}</strong><div class="table-shelf">🏪 ${escapeHtml(e.book.shopName)}</div></td>
+                                            <td>
+                                                <div class="stock-control">
+                                                    <button type="button" class="stock-btn" onclick="adminChangeUserCartQty('${user.id}', '${e.book.id}', -1)">-</button>
+                                                    <span class="stock-val in">${e.qty}</span>
+                                                    <button type="button" class="stock-btn" onclick="adminChangeUserCartQty('${user.id}', '${e.book.id}', 1)">+</button>
+                                                </div>
+                                            </td>
+                                            <td><strong>${(e.book.price * e.qty).toFixed(2)} ₺</strong></td>
+                                            <td>
+                                                <div class="action-group">
+                                                    <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditActivityModal('cart', '${user.id}', '${e.book.id}')">✏️ Düzenle</button>
+                                                    <button type="button" class="btn btn-sm btn-danger" onclick="adminRemoveCartItem('${user.id}', '${e.book.id}')">🗑️ Sil</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+            } else {
+                const userOrders = orders.filter(o => o.userId === user.id).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                if (userOrders.length === 0) {
+                    content.innerHTML = `<div class="empty-state" style="padding:1.8rem;"><h3>Bu okurun sipariş geçmişi yok.</h3></div>`;
+                } else {
+                    content.innerHTML = `
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Sipariş ID</th><th>Kitaplar</th><th>Toplam</th><th>Durum</th><th>İşlem</th></tr></thead>
+                                <tbody>
+                                    ${userOrders.map(ord => `
+                                        <tr>
+                                            <td><span class="id-badge">${escapeHtml(ord.id)}</span></td>
+                                            <td>
+                                                ${ord.items.map(it => `<div class="order-item-line">• ${escapeHtml(it.title)} ×${it.qty}</div>`).join('')}
+                                            </td>
+                                            <td><strong>${ord.totalAmount.toFixed(2)} ₺</strong></td>
+                                            <td><span class="status-badge ${getOrderStatusClass(ord.status)}">${escapeHtml(ord.status)}</span></td>
+                                            <td>
+                                                <div class="action-group">
+                                                    <button type="button" class="btn btn-sm btn-edit" onclick="openAdminEditOrderModal('${ord.id}')">✏️ Düzenle</button>
+                                                    <button type="button" class="btn btn-sm btn-danger" onclick="confirmDeleteOrder('${ord.id}')">🗑️ Sil</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // --- HESAP / DÜKKAN DÜZENLEME & SİLME ---
+        function openAdminEditAccountModal(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            hideAlert('editAccAlert');
+            clearFormErrors(['editAccName', 'editAccEmail', 'editAccPassword', 'editAccShopName', 'editAccShopAddress']);
+
+            document.getElementById('editAccId').value = user.id;
+            document.getElementById('editAccIdDisplay').value = user.id;
+            document.getElementById('editAccName').value = user.name || '';
+            document.getElementById('editAccEmail').value = user.email || '';
+            document.getElementById('editAccPassword').value = user.password || '';
+
+            const isOwner = user.role === 'owner';
+            document.getElementById('editAccModalTitle').textContent = isOwner ? '✏️ Dükkan Bilgilerini Düzenle' : '✏️ Okur Hesabını Düzenle';
+            const shopFields = document.getElementById('editAccShopFields');
+            shopFields.classList.toggle('hidden', !isOwner);
+            document.getElementById('editAccShopName').value = user.shopName || '';
+            document.getElementById('editAccShopAddress').value = user.shopAddress || '';
+
+            document.getElementById('adminEditAccountModal').classList.remove('hidden');
+        }
+
+        function handleAdminSaveAccount(e) {
+            e.preventDefault();
+            const userId = document.getElementById('editAccId').value;
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            const check = validateAccountFields({
+                role: user.role,
+                nameId: 'editAccName',
+                emailId: 'editAccEmail',
+                passwordId: 'editAccPassword',
+                shopNameId: 'editAccShopName',
+                shopAddressId: 'editAccShopAddress',
+                excludeUserId: user.id,
+                alertId: 'editAccAlert'
+            });
+            if (!check.valid) return;
+
+            user.name = check.name;
+            user.email = check.email;
+            user.password = check.password;
+
+            if (user.role === 'owner') {
+                user.shopName = check.shopName;
+                user.shopAddress = check.shopAddress;
+                // Dükkanın tüm kitaplarındaki dükkan adı ve adresini de senkronize et
+                books.forEach(b => {
+                    if (b.ownerId === user.id) {
+                        b.shopName = check.shopName;
+                        b.shopAddress = check.shopAddress;
+                    }
+                });
+                lastShopListSignature = '';
+            }
+
+            syncIfCurrentUser(user);
+            saveData();
+            closeAdminModal('adminEditAccountModal');
+            showAlert('adminGlobalAlert', `${user.role === 'owner' ? 'Dükkan' : 'Okur'} (${user.id}) bilgileri güncellendi.`, 'success');
+            refreshAllAdminViews();
+        }
+
+        function confirmDeleteAccount(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            const isOwner = user.role === 'owner';
+            const shopBookCount = isOwner ? books.filter(b => b.ownerId === user.id).length : 0;
+            const extraMsg = isOwner && shopBookCount > 0
+                ? ` Bu dükkana ait <strong>${shopBookCount} kitap</strong> da silinecektir.`
+                : '';
+
+            openConfirmModal(
+                isOwner ? '🗑️ Dükkanı Sil' : '🗑️ Okur Hesabını Sil',
+                `<strong>${escapeHtml(isOwner ? user.shopName : user.name)}</strong> (${escapeHtml(user.id)}) kaydını silmek istediğinize emin misiniz?${extraMsg}`,
+                () => {
+                    if (isOwner) {
+                        const removedBookIds = books.filter(b => b.ownerId === user.id).map(b => b.id);
+                        books = books.filter(b => b.ownerId !== user.id);
+                        removedBookIds.forEach(cleanupBookReferences);
+                        lastShopListSignature = '';
+                    }
+                    users = users.filter(u => u.id !== user.id);
+                    if (currentUser && currentUser.id === user.id) {
+                        currentUser = null;
+                        localStorage.removeItem('kb_session');
+                        document.getElementById('userBar').classList.add('hidden');
+                    }
+                    saveData();
+                    showAlert('adminGlobalAlert', `${isOwner ? 'Dükkan' : 'Okur'} (${userId}) başarıyla silindi.`, 'success');
+                    refreshAllAdminViews();
+                }
+            );
+        }
+
+        // --- KİTAP DÜZENLEME & SİLME ---
+        function openAdminEditBookModal(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (!book) return;
+
+            clearFormErrors(['editBookOwner', 'editBookTitle', 'editBookAuthor', 'editBookStock', 'editBookPrice']);
+            populateAdminShopSelect('editBookOwner', book.ownerId);
+
+            document.getElementById('editBookId').value = book.id;
+            document.getElementById('editBookIdDisplay').value = book.id;
+            document.getElementById('editBookTitle').value = book.title || '';
+            document.getElementById('editBookAuthor').value = book.author || '';
+            document.getElementById('editBookCategory').value = book.category || 'Roman';
+            document.getElementById('editBookStock').value = book.stock;
+            document.getElementById('editBookPrice').value = book.price;
+            document.getElementById('editBookShelf').value = book.shelf || '';
+
+            document.getElementById('adminEditBookModal').classList.remove('hidden');
+        }
+
+        function handleAdminSaveBook(e) {
+            e.preventDefault();
+            clearFormErrors(['editBookOwner', 'editBookTitle', 'editBookAuthor', 'editBookStock', 'editBookPrice']);
+
+            const bookId = document.getElementById('editBookId').value;
+            const book = books.find(b => b.id === bookId);
+            if (!book) return;
+
+            const ownerId = document.getElementById('editBookOwner').value;
+            const owner = users.find(u => u.id === ownerId && u.role === 'owner');
+            const title = document.getElementById('editBookTitle').value.trim();
+            const author = document.getElementById('editBookAuthor').value.trim();
+            const category = document.getElementById('editBookCategory').value;
+            const stockRaw = document.getElementById('editBookStock').value;
+            const priceRaw = document.getElementById('editBookPrice').value;
+            const shelf = document.getElementById('editBookShelf').value.trim() || 'Belirtilmedi';
+
+            const stock = parseInt(stockRaw, 10);
+            const price = parseFloat(priceRaw);
+
+            let firstInvalid = null;
+            const mark = (id, msg) => { setFieldError(id, msg); if (!firstInvalid) firstInvalid = id; };
+
+            if (!owner) mark('editBookOwner', 'Dükkan seçimi zorunludur.');
+            if (!title) mark('editBookTitle', 'Kitap adı zorunludur.');
+            if (!author) mark('editBookAuthor', 'Yazar adı zorunludur.');
+            if (stockRaw === '' || isNaN(stock) || stock < 0) mark('editBookStock', 'Geçerli stok adedi girin.');
+            if (priceRaw === '' || isNaN(price) || price <= 0) mark('editBookPrice', 'Geçerli fiyat girin.');
+
+            if (firstInvalid) {
+                document.getElementById(firstInvalid).focus();
+                return;
+            }
+
+            book.ownerId = owner.id;
+            book.shopName = owner.shopName;
+            book.shopAddress = owner.shopAddress;
+            book.title = title;
+            book.author = author;
+            book.category = category;
+            book.stock = stock;
+            book.price = price;
+            book.shelf = shelf;
+
+            saveData();
+            closeAdminModal('adminEditBookModal');
+            showAlert('adminGlobalAlert', `"${book.title}" (${book.id}) güncellendi.`, 'success');
+            refreshAllAdminViews();
+        }
+
+        function confirmDeleteBook(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (!book) return;
+            openConfirmModal(
+                '🗑️ Kitabı Sil',
+                `<strong>${escapeHtml(book.title)}</strong> (${escapeHtml(book.id)}) kitabını tüm sistemden silmek istediğinize emin misiniz?`,
+                () => {
+                    books = books.filter(b => b.id !== bookId);
+                    cleanupBookReferences(bookId);
+                    saveData();
+                    showAlert('adminGlobalAlert', `"${book.title}" (${bookId}) silindi.`, 'success');
+                    refreshAllAdminViews();
+                }
+            );
+        }
+
+        // --- MODAL VE SENKRONİZASYON YARDIMCILARI ---
+        function syncIfCurrentUser(user) {
+            if (currentUser && currentUser.id === user.id) {
+                currentUser = user;
+                saveSessionLight(currentUser);
+                document.getElementById('welcomeText').textContent = currentUser.name;
+                updateNavCartBadge();
+            }
+        }
+
+        function openConfirmModal(title, htmlMessage, onConfirm) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalMessage').innerHTML = htmlMessage;
+            pendingConfirmAction = onConfirm;
+            const yesBtn = document.getElementById('confirmModalYesBtn');
+            yesBtn.onclick = () => {
+                const action = pendingConfirmAction;
+                pendingConfirmAction = null;
+                closeAdminModal('adminConfirmModal');
+                if (typeof action === 'function') action();
+            };
+            document.getElementById('adminConfirmModal').classList.remove('hidden');
+        }
+
+        function closeAdminModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add('hidden');
+            if (modalId === 'adminReaderActivityModal') {
+                activeReaderModalUserId = null;
+            }
+        }
+
+        function closeAllAdminModals() {
+            [
+                'adminEditAccountModal',
+                'adminEditBookModal',
+                'adminReaderActivityModal',
+                'adminEditActivityModal',
+                'adminEditOrderModal',
+                'adminConfirmModal'
+            ].forEach(closeAdminModal);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const openModals = [
+                    'adminConfirmModal',
+                    'adminEditActivityModal',
+                    'adminEditOrderModal',
+                    'adminEditBookModal',
+                    'adminEditAccountModal',
+                    'adminReaderActivityModal'
+                ];
+                for (const id of openModals) {
+                    const el = document.getElementById(id);
+                    if (el && !el.classList.contains('hidden')) {
+                        closeAdminModal(id);
+                        break;
+                    }
+                }
+            }
+        });
+
         // Yardımcı Fonksiyonlar
+        const alertTimers = {};
         function showAlert(id, message, type) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.textContent = message;
             el.className = `alert ${type === 'error' ? 'alert-error' : 'alert-success'}`;
             el.classList.remove('hidden');
-            setTimeout(() => el.classList.add('hidden'), 3500);
+            if (alertTimers[id]) clearTimeout(alertTimers[id]);
+            alertTimers[id] = setTimeout(() => el.classList.add('hidden'), 4200);
         }
 
         function hideAlert(id) {
-            document.getElementById(id).classList.add('hidden');
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
         }
 
         function escapeHtml(str) {
